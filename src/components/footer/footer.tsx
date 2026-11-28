@@ -17,7 +17,7 @@ function Footer() {
                         </a>
                     </li>
                     <li>
-                        <a href="mailto:matbuffautn05@gmail.com" aria-label="Enviar correo a Matías Buffa" title='Enviar correo a Matías Buffa' className={iconLinkClass}>
+                        <a href="mailto:matbuffa05@gmail.com" aria-label="Enviar correo a Matías Buffa" title='Enviar correo a Matías Buffa' className={iconLinkClass}>
                             <img src={EmailIcon} alt="" width={16} height={16} decoding="async" className='w-4 h-4 dark:invert'/>
                         </a>
                     </li>
@@ -31,8 +31,11 @@ function Footer() {
                     © {new Date().getFullYear()} Matías Buffa.
                 </p>
             </div>
-            <p className='text-center text-xs'>
-                Sitio diseñado y desarrollado por Matías Buffa.
+            <p className='mt-2 text-center text-xs'>
+                Hecho con React, TypeScript y Tailwind CSS ·{" "}
+                <a href="https://github.com/matiibuffaRC/portfolio-v3" target="_blank" rel="noopener noreferrer" className='font-semibold underline underline-offset-2 hover:text-[#087EA4] dark:hover:text-[#58C4DC]'>
+                    Ver código<span className="sr-only"> del sitio en GitHub (se abre en una pestaña nueva)</span>
+                </a>
             </p>
         </footer>
     )

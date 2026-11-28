@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { LINKS, scrollToSection } from "./headerShared";
+import { LINKS, scrollToSection } from "./navigation";
 
 type SidebarProps = {
     open: boolean;

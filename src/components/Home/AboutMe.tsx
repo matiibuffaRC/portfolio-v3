@@ -1,5 +1,3 @@
-// AboutMe.jsx
-
 import { useEffect, useRef, useState } from "react";
 import skills from "../../assets/data/skills.ts";
 
@@ -30,15 +28,15 @@ function AboutMe() {
         const CategoryIcon = skill.icon;
         return (
         <div key={skill.id}>
-            <h4 className="urbanist font-bold text-xl pt-3 pb-1 dark:text-[#D1D7E0] text-[#535b64] flex flex-row items-center gap-2">
-            <CategoryIcon fontSize="small" className="text-[#087EA4] dark:text-[#58C4DC]" />
+            <h4 className="urbanist font-bold text-lg pb-2 dark:text-[#D1D7E0] text-[#535b64] flex flex-row items-center gap-2">
+            <CategoryIcon className="h-5 w-5 text-[#087EA4] dark:text-[#58C4DC]" />
             {skill.categoryName}
             </h4>
 
-            <ul className="flex flex-row flex-wrap">
+            <ul className="flex flex-row flex-wrap gap-2">
             {skill.technologies.map((technology, technologyIndex) => {
                 return (
-                <li key={technology} style={{ animationDelay: `${technologyIndex * 70}ms` }} className={`skill-chip ${visible ? "skill-chip-show" : ""} flex flex-row items-center m-1 px-4 py-2 dark:bg-[#1e242c] bg-gray-300 rounded-full transition-[color,background-color,transform,translate,scale] duration-300 ease-out hover:scale-103 hover:bg-[#087EA4] dark:hover:bg-[#58C4DC] hover:-translate-y-0.5 cursor-default group`} >
+                <li key={technology} style={{ animationDelay: `${technologyIndex * 70}ms` }} className={`skill-chip ${visible ? "skill-chip-show" : ""} flex flex-row items-center px-3.5 py-1.5 dark:bg-[#1e242c] bg-gray-300 rounded-full transition-[color,background-color,transform,translate,scale] duration-300 ease-out hover:scale-103 hover:bg-[#087EA4] dark:hover:bg-[#58C4DC] hover:-translate-y-0.5 cursor-default group`} >
                     <span className="dark:text-[#D1D7E0] text-[#151B23] text-xs font-bold open-sans transition-colors duration-300 group-hover:text-white dark:group-hover:text-[#151B23]">
                         {technology}
                     </span>
@@ -53,8 +51,8 @@ function AboutMe() {
     return (
         <section id="sobre-mi" ref={sectionRef} className="scroll-mt-18 dark:bg-[#121820] bg-[#f9fafc] pt-20 pb-20 px-5 dark:text-[#D1D7E0] text-[#151B23] flex flex-col items-center" >
             <div>
-                <h2 className="urbanist font-bold text-[#087EA4] dark:text-[#58C4DC] text-4xl w-full pb-3">
-                    UN POCO SOBRE MÍ
+                <h2 className="urbanist font-bold text-[#087EA4] dark:text-[#58C4DC] text-4xl uppercase w-full pb-3">
+                    Un poco sobre mí
                 </h2>
                 <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2 md:grid-rows-2 max-w-5xl">
                     {/* Card izquierda 1 */}
@@ -64,15 +62,15 @@ function AboutMe() {
                         </h3>
 
                         <p className="urbanist text-sm md:text-lg">
-                            Desarrollador Full Stack especializado en aplicaciones web
-                            modernas utilizando React y Node.js. Actualmente curso 
-                            <span className='text-[#087EA4] dark:text-[#58C4DC] font-semibold'> Ingeniería en Sistemas de Información </span>
-                            en la Universidad Tecnológica Nacional
-                            (UTN).
+                            Soy desarrollador Full Stack y estudiante avanzado de
+                            <span className="text-[#087EA4] dark:text-[#58C4DC] font-semibold"> Ingeniería en Sistemas de Información </span>
+                            en la Universidad Tecnológica Nacional (UTN). Desde 2024 construyo sistemas web
+                            para negocios reales: reservas de turnos, tiendas online y sitios institucionales.
                         </p>
 
-                        <p className="urbanist text-sm md:text-lg">
-                            Resido en San Francisco, Córdoba, Argentina.
+                        <p className="urbanist text-sm md:text-lg pt-2">
+                            Vivo en San Francisco, Córdoba, Argentina, y busco sumarme a un equipo de
+                            desarrollo donde aportar y seguir aprendiendo.
                         </p>
                     </div>
 
@@ -83,9 +81,9 @@ function AboutMe() {
                         </h3>
 
                         <p className="urbanist text-sm md:text-lg">
-                            En el transcurso del cursado de la carrera desarrollé pensamiento
-                            lógico, modelado de sistemas y bases sólidas en algoritmos y
-                            estructuras de datos, trabajando con requerimientos reales.
+                            La carrera me dio bases sólidas en algoritmos, estructuras de datos,
+                            modelado de sistemas y bases de datos. También me enseñó a relevar
+                            requerimientos y a analizar procesos de negocio antes de escribir código.
                         </p>
                     </div>
 
@@ -94,7 +92,9 @@ function AboutMe() {
                         <h3 className="urbanist font-bold text-2xl dark:text-white">
                             Habilidades técnicas
                         </h3>
-                        {printSkills}
+                        <div className="mt-4 flex flex-col gap-6">
+                            {printSkills}
+                        </div>
                     </div>
                 </div>
             </div>

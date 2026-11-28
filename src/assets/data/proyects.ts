@@ -1,111 +1,115 @@
-import cover1 from "../imgs/project2-img1.webp";
-import img1 from "../imgs/project2-img2.webp";
-import img2 from "../imgs/project2-img3.webp";
-import img3 from "../imgs/project2-img4.webp";
+import coverLoNuestro from "../imgs/project2-img1.webp";
+import loNuestro2 from "../imgs/project2-img2.webp";
+import loNuestro3 from "../imgs/project2-img3.webp";
+import loNuestro4 from "../imgs/project2-img4.webp";
 
-// import cover2 from "../imgs/project3-img1.webp";
-// import img1proyect2 from "../imgs/project3-img2.webp";
-// import img2proyect2 from "../imgs/project3-img3.webp";
-// import img3proyect2 from "../imgs/project3-img4.webp";
+// Casa Buffa (e-commerce) queda fuera por ahora; sus capturas son project3-img*.webp
 
-import cover3 from "../imgs/project1-img1.webp";
-import img1proyect3 from "../imgs/project1-img2.webp";
-import img2proyect3 from "../imgs/project1-img3.webp";
-import img3proyect3 from "../imgs/project1-img4.webp";
+import coverEnerkits from "../imgs/project1-img1.webp";
+import enerkits2 from "../imgs/project1-img2.webp";
+import enerkits3 from "../imgs/project1-img3.webp";
+import enerkits4 from "../imgs/project1-img4.webp";
 
-import cover4 from "../imgs/project4-img1.webp";
-import img1proyect4 from "../imgs/project4-img2.webp";
-import img2proyect4 from "../imgs/project4-img3.webp";
-import img3proyect4 from "../imgs/project4-img4.webp";
+import coverGastos from "../imgs/project4-img1.webp";
+import gastos2 from "../imgs/project4-img2.webp";
+import gastos3 from "../imgs/project4-img3.webp";
+import gastos4 from "../imgs/project4-img4.webp";
 
-import cover5 from "../imgs/project5-img1.webp";
-import img1proyect5 from "../imgs/project5-img2.webp";
-import img2proyect5 from "../imgs/project5-img3.webp";
-import img3proyect5 from "../imgs/project5-img4.webp";
+import coverTuTurnoYa from "../imgs/project5-img1.webp";
+import tuTurnoYa2 from "../imgs/project5-img2.webp";
+import tuTurnoYa3 from "../imgs/project5-img3.webp";
+import tuTurnoYa4 from "../imgs/project5-img4.webp";
 
-import cover6 from "../imgs/project6-img1.webp";
-import img1proyect6 from "../imgs/project6-img2.webp";
-import img2proyect6 from "../imgs/project6-img3.webp";
-import img3proyect6 from "../imgs/project6-img4.webp";
+import coverCanchita from "../imgs/project6-img1.webp";
+import canchita2 from "../imgs/project6-img2.webp";
+import canchita3 from "../imgs/project6-img3.webp";
+import canchita4 from "../imgs/project6-img4.webp";
 
-type ProyectState = "finished" | "demo" | "Sin terminar" | "educational";
+/**
+ * - finished:    terminado y publicado para un cliente
+ * - in-progress: en desarrollo (con demo online)
+ * - educational: proyecto académico
+ */
+export type ProyectState = "finished" | "in-progress" | "educational";
 
-type Proyect = {
+export type ProyectCategory = "Frontend" | "Fullstack";
+
+export type Proyect = {
   id: number;
   title: string;
   description: string;
+  /** Tecnologías principales (3-4), de frontend a backend */
+  stack: string[];
   images: string[];
-  category: string;
+  category: ProyectCategory;
+  /** Sitio o demo publicada ("" si no hay) */
   url: string;
+  /** Repositorio público ("" si es privado) */
   code: string;
   state: ProyectState;
 };
 
+// El orden del arreglo es el orden en pantalla: primero los proyectos terminados
 const proyects: Proyect[] = [
-  {
-    id: 6,
-    title: "Canchita | Turnos",
-    description:
-      "Sistema de reserva de turnos para predios deportivos. Permite la selección de predio deportivo de gusta, cancha con fecha y horario de acuerdo a la comodidad del usuario. Para el administrador se dispone de un dashboard con la información de sus predios y canchas junto a un calendario con los cronogramas de todas sus canchas de acuerdo al día que seleccione.",
-    images: [cover6, img1proyect6, img2proyect6, img3proyect6],
-    category: "Fullstack",
-    url: "https://canchitaturnos.vercel.app/",
-    state: "Sin terminar",
-    code: "",
-  },
-  {
-    id: 1,
-    title: "Complejo de alojamiento Lo Nuestro",
-    description:
-      "Sitio web para un complejo de alojamiento en una zona turística. Presenta sus comodidades, ubicación y medios de contacto para que los visitantes puedan coordinar una reserva fácilmente por WhatsApp.",
-    images: [cover1, img1, img2, img3],
-    category: "Frontend",
-    url: "https://lonuestro.vercel.app/",
-    state: "finished",
-    code: "https://github.com/matiibuffaRC/cabanias-lo-nuestro",
-  },
-  // {
-  //     id: 2,
-  //     title: "Casa Buffa",
-  //     description: "E-commerce para una tienda de productos de panadería, repostería y descartables. Incluye un catálogo, carrito de compras y generador de presupuestos, con una API para enviar los pedidos por WhatsApp.",
-  //     images:[cover2, img1proyect2, img2proyect2, img3proyect2],
-  //     category:"Backend",
-  //     url:"https://casabuffaonline.vercel.app/",
-  //     state:"demo",
-  //     code:"https://github.com/matiibuffaRC/Mini-E-Commerce"
-  // },
   {
     id: 3,
     title: "Enerkits",
     description:
-      "Sitio web para una empresa especializada en paneles solares y soluciones energéticas residenciales. Incluye un catálogo interactivo de productos y sistemas, precios y la posibilidad de iniciar una compra directamente por WhatsApp.",
-    images: [cover3, img1proyect3, img2proyect3, img3proyect3],
-    category: "Fullstack",
+      "Sitio web para una empresa de paneles solares y soluciones energéticas residenciales. Incluye un catálogo interactivo de productos y kits con precios, y permite iniciar la compra directamente por WhatsApp.",
+    stack: ["React", "TypeScript", "Tailwind CSS"],
+    images: [coverEnerkits, enerkits2, enerkits3, enerkits4],
+    category: "Frontend",
     url: "https://enerkits.vercel.app/",
     state: "finished",
     code: "https://github.com/matiibuffaRC/EnerkitsSolar",
   },
   {
-    id: 4,
-    title: "Gestor de gastos",
+    id: 1,
+    title: "Complejo de alojamiento Lo Nuestro",
     description:
-      "Aplicación de gestión de gastos desarrollada como trabajo práctico universitario con React y TypeScript. Permite organizar los gastos de cada usuario y sienta las bases para incorporar autenticación y persistencia de datos.",
-    images: [cover4, img1proyect4, img2proyect4, img3proyect4],
+      "Sitio web para un complejo de alojamiento en una zona turística. Presenta las comodidades, la ubicación y los medios de contacto para que los visitantes coordinen su reserva fácilmente por WhatsApp.",
+    stack: ["React", "Tailwind CSS"],
+    images: [coverLoNuestro, loNuestro2, loNuestro3, loNuestro4],
     category: "Frontend",
-    url: "https://desarrollo-trabajo-practico2.vercel.app/",
-    state: "educational",
-    code: "https://github.com/matiibuffaRC/desarrollo-trabajo-practico2",
+    url: "https://lonuestro.vercel.app/",
+    state: "finished",
+    code: "https://github.com/matiibuffaRC/cabanias-lo-nuestro",
+  },
+  {
+    id: 6,
+    title: "Canchita | Turnos",
+    description:
+      "Sistema de reservas para predios deportivos: el usuario elige el predio, la cancha, la fecha y el horario que más le convienen. El administrador cuenta con un dashboard de sus predios y canchas, y un calendario con la agenda de todas las canchas para el día seleccionado.",
+    stack: ["Next.js", "PostgreSQL", "Prisma"],
+    images: [coverCanchita, canchita2, canchita3, canchita4],
+    category: "Fullstack",
+    url: "https://canchitaturnos.vercel.app/",
+    state: "in-progress",
+    code: "",
   },
   {
     id: 5,
     title: "TuTurnoYa",
     description:
-      "Sistema de gestión de turnos para peluquerías. Permite seleccionar sucursal, barbero y servicio, y consultar los horarios disponibles en tiempo real. También incluye un panel individual para cada barbero y un dashboard centralizado para la administración general.",
-    images: [cover5, img1proyect5, img2proyect5, img3proyect5],
-    category: "Backend",
+      "Sistema de gestión de turnos para peluquerías. Permite elegir sucursal, barbero y servicio, y consultar los horarios disponibles en tiempo real. Incluye un panel para cada barbero, un dashboard de administración general y autenticación con JWT.",
+    stack: ["React", "Express", "Prisma", "SQLite"],
+    images: [coverTuTurnoYa, tuTurnoYa2, tuTurnoYa3, tuTurnoYa4],
+    category: "Fullstack",
     url: "",
     state: "educational",
     code: "https://github.com/matiibuffaRC/TuTurnoYa",
+  },
+  {
+    id: 4,
+    title: "Gestor de gastos",
+    description:
+      "Aplicación de finanzas personales hecha como trabajo práctico universitario. Registra ingresos y gastos, controla un presupuesto mensual con alertas y muestra estadísticas con gráficos, búsqueda, filtros combinables y exportación a CSV.",
+    stack: ["React", "Tailwind CSS", "Recharts"],
+    images: [coverGastos, gastos2, gastos3, gastos4],
+    category: "Frontend",
+    url: "https://desarrollo-trabajo-practico2.vercel.app/",
+    state: "educational",
+    code: "https://github.com/matiibuffaRC/desarrollo-trabajo-practico2",
   },
 ];
 

@@ -4,7 +4,7 @@ import CopyButton from './Buttons/copy';
 /* ───────── Configuración: editá esto con tus datos ───────── */
 const CONFIG = {
     endpoint: "https://formspree.io/f/xvkzgpwj",
-    email: "matbuffautn05@gmail.com",
+    email: "matbuffa05@gmail.com",
     linkedin: "https://www.linkedin.com/in/mat%C3%ADas-buffa-b4b901358/",
     github: "https://github.com/matiibuffaRC",
 };
@@ -132,7 +132,7 @@ export default function Contacto() {
     };
 
     return (
-        <section id="contacto" className="urbanist bg-[#F9FAFC] px-4 py-45 text-slate-900 transition-colors dark:bg-[#121820] dark:text-[#D1D7E0] sm:py-20" aria-labelledby="contacto-titulo">
+        <section id="contacto" className="urbanist bg-[#F9FAFC] px-4 py-16 text-slate-900 transition-colors dark:bg-[#121820] dark:text-[#D1D7E0] sm:py-20" aria-labelledby="contacto-titulo">
             <div className="mx-auto grid w-full max-w-5xl items-center gap-10 rounded-3xl border border-slate-200 bg-[#F9FAFC] p-6 shadow-sm transition-colors dark:border-gray-800 dark:bg-[#151B23] sm:p-10 lg:grid-cols-2 lg:gap-16 lg:p-16">
                 {/* ── Columna izquierda: texto y datos de contacto ── */}
                 <div>

@@ -9,13 +9,9 @@
   "icons": [
     {
       "src": "/favIcon.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/favIcon.png",
-      "sizes": "512x512",
-      "type": "image/png"
+      "sizes": "450x450",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }

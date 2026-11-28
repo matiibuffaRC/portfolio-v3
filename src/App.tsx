@@ -46,20 +46,19 @@ function App() {
                 Saltar al contenido principal
             </a>
             <Header open={open} setOpen={setOpen} dark={dark} setDark={setDark} />
-            {/* <Sidebar open={open} setOpen={setOpen} onClick={() => setOpen(false)} /> */}
             <main id="contenido-principal" tabIndex={-1}>
-                <Inicie></Inicie>
-                <Proyects></Proyects>
-                <Experience></Experience>
+                <Inicie />
+                <Proyects />
+                <Experience />
                 <AboutMe />
 
                 <section aria-label="Tecnologías con las que trabajo" className="py-17.5 dark:bg-[#121820] bg-[#f9fafc]">
                     <TechCarousel dark={dark} />
                 </section>
-                <Contact/>
+                <Contact />
             </main>
-            <Footer></Footer>
-            </>
+            <Footer />
+        </>
     );
 }
 

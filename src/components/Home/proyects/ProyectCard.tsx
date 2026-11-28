@@ -2,16 +2,7 @@ import { useRef, useState } from "react";
 import type { KeyboardEvent, TouchEvent } from "react";
 
 import GithubIcon from "../../../assets/icons/github-svgrepo-com.svg";
-
-type Proyect = {
-    id: number;
-    title: string;
-    description: string;
-    images: string[];
-    url: string;
-    state: "finished" | "demo" | "Sin terminar" | "educational";
-    code: string;
-};
+import type { Proyect } from "../../../assets/data/proyects.ts";
 
 type ProyectCardProps = {
     proyect: Proyect;
@@ -27,7 +18,6 @@ function ProyectCard({ proyect, index }: ProyectCardProps) {
 
     const total = proyect.images.length;
     const isEducational = proyect.state === "educational";
-    const isInDevelopment = proyect.state === "Sin terminar";
     const hasWebsite = proyect.url !== "";
 
     const prev = () => setSelected((s) => (s - 1 + total) % total);
@@ -60,7 +50,7 @@ function ProyectCard({ proyect, index }: ProyectCardProps) {
         // La aparición la controla PrintProyects (un único IntersectionObserver
         // compartido que agrega data-visible), así evitamos un re-render por tarjeta.
         <article
-            className={`proyect-card flex flex-col md:flex-row gap-10 md:gap-4 py-5 border-b-2 border-gray-300 dark:border-gray-900 ${index % 2 != 1 ? "md:flex-row-reverse" : ""}`}
+            className={`proyect-card flex flex-col md:flex-row gap-10 md:gap-4 py-5 border-b-2 border-gray-300 dark:border-gray-900 ${index % 2 === 0 ? "md:flex-row-reverse" : ""}`}
         >
             <div className="flex-1 flex flex-col justify-between gap-3 md:gap-0 ">
                 <div>
@@ -71,6 +61,8 @@ function ProyectCard({ proyect, index }: ProyectCardProps) {
                         {proyect.description}
                     </p>
                 </div>
+                {/* Pie de la tarjeta: botones a un lado, tecnologías al otro */}
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
                 <div className="flex flex-row items-center gap-2">
                     {hasWebsite && (
                         <div>
@@ -80,7 +72,7 @@ function ProyectCard({ proyect, index }: ProyectCardProps) {
                                 rel="noopener noreferrer"
                                 className={`urbanist font-bold px-3 py-1.5 rounded-full text-white dark:text-[#121820] transition-[scale,background-color] duration-200 ease-out hover:scale-105 active:scale-95 inline-block ${proyect.state === "finished" ? "bg-[#087EA4] hover:bg-[#066686] dark:bg-[#58C4DC] dark:hover:bg-[#3998B6]" : "bg-gray-600 hover:bg-gray-700 dark:bg-gray-400 dark:hover:bg-gray-300"}`}
                             >
-                                {proyect.state === "finished" ? "Visitar sitio" : "Visitar demo"}
+                                {proyect.state === "finished" ? "Visitar sitio" : "Ver demo"}
                                 <span className="sr-only"> de {proyect.title} (se abre en una pestaña nueva)</span>
                             </a>
                         </div>
@@ -105,6 +97,11 @@ function ProyectCard({ proyect, index }: ProyectCardProps) {
                             <span className="sr-only"> de {proyect.title} en GitHub (se abre en una pestaña nueva)</span>
                         </a>
                     )}
+                </div>
+                <p className="open-sans text-xs font-semibold text-gray-500 dark:text-gray-400">
+                    <span className="sr-only">Tecnologías: </span>
+                    {proyect.stack.join(" · ")}
+                </p>
                 </div>
             </div>
 
@@ -136,7 +133,7 @@ function ProyectCard({ proyect, index }: ProyectCardProps) {
                             <img
                                 key={src}
                                 src={src}
-                                alt={i === 0 ? proyect.title : `${proyect.title} - captura ${i + 1}`}
+                                alt={`${proyect.title} - captura ${i + 1} de ${total}`}
                                 aria-hidden={i !== selected}
                                 width={1280}
                                 height={720}
@@ -153,11 +150,7 @@ function ProyectCard({ proyect, index }: ProyectCardProps) {
                     <span
                         className={`absolute top-3 left-3 rounded-full border px-3 py-1 text-xs open-sans ${isEducational ? "border-[#259E93] bg-[#E3F6F5] text-[#176b68] dark:border-[#62c9c0] dark:bg-[#163c3d] dark:text-[#D1F4F1]" : "border-[#176b68] bg-[#176b68] text-white"}`}
                     >
-                        {isEducational
-                            ? "Educativo"
-                            : isInDevelopment
-                            ? "En desarrollo"
-                            : "En producción"}
+                        {isEducational ? "Proyecto académico" : "En desarrollo"}
                     </span>
                 )}
 

@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import CheckIcon from "@mui/icons-material/Check";
-import ContentCopyIcon from "@mui/icons-material/ContentCopy";
+import { CheckIcon, CopyIcon } from "../../icons";
 
 type CopyButtonProps = {
     variant: "default" | "outline";
@@ -64,9 +63,9 @@ function CopyButton({
                 title={label ? undefined : ariaLabel}
             >
                 {status === "copied" ? (
-                    <CheckIcon aria-hidden="true" fontSize="small" />
+                    <CheckIcon className="h-5 w-5" />
                 ) : (
-                    <ContentCopyIcon aria-hidden="true" fontSize="small" />
+                    <CopyIcon className="h-5 w-5" />
                 )}
                 {status === "copied" ? "Copiado" : label}
             </button>

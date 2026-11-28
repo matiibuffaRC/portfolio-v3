@@ -4,7 +4,7 @@ import { useState } from "react";
 import PrintProyects from "./PrintProyects";
 //
 
-const OPTIONS = ["Todos", "Frontend", "Backend", "Fullstack"];
+const OPTIONS = ["Todos", "Frontend", "Fullstack"];
 
 function Proyects() {
     // Variable de estado para guardar lo que elegimos para mostrar, por defecto mostramos todos
@@ -18,11 +18,11 @@ function Proyects() {
         <section id="proyectos" className="scroll-mt-18 dark:bg-[#212830] bg-[#F3F4F6] dark:text-[#D1D7E0] text-[#151B23] py-17.5 p-5 flex flex-col items-center" >
             <div className="w-full md:max-w-4xl lg:max-w-5xl flex flex-col gap-2">
                 <div>
-                    <h2 className="urbanist font-bold text-[#087EA4] dark:text-[#58C4DC] text-4xl">
-                        PROYECTOS
+                    <h2 className="urbanist font-bold text-[#087EA4] dark:text-[#58C4DC] text-4xl uppercase">
+                        Proyectos
                     </h2>
                     <p className="open-sans font-semibold text-2xl">
-                        Algunos de mis destacados...
+                        Algunos de mis proyectos destacados
                     </p>
                 </div>
                 {/* Filtro de opciones */}

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { scrollToSection } from "../header/headerShared";
+import { scrollToSection } from "../header/navigation";
 
 function ScrollIndicator() {
   const [visible, setVisible] = useState(true);
