@@ -1,12 +1,12 @@
 import { useState } from "react";
 
 // Imports components
-import PrintProyects from "./PrintProyects";
+import ProjectList from "./ProjectList";
 //
 
 const OPTIONS = ["Todos", "Frontend", "Fullstack"];
 
-function Proyects() {
+function Projects() {
     // Variable de estado para guardar lo que elegimos para mostrar, por defecto mostramos todos
     const [optionSelected, setOptionSelected] = useState<string>("Todos");
     // Función para cambiar de selección
@@ -36,11 +36,11 @@ function Proyects() {
                     </div>
                 </div>
                 <div>
-                    <PrintProyects optionSelected={optionSelected}></PrintProyects>
+                    <ProjectList optionSelected={optionSelected}></ProjectList>
                 </div>
             </div>
         </section>
     );
 }
 
-export default Proyects;
+export default Projects;

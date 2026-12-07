@@ -101,29 +101,29 @@ section[tabindex="-1"]:focus {
 
 /*
   - La entrada usa una animación (keyframes) sobre `opacity` + `translate`,
-    con el retraso en cascada que calcula PrintProyects (--reveal-delay).
+    con el retraso en cascada que calcula ProjectList (--reveal-delay).
   - El hover usa `transform`, que es una propiedad independiente de `translate`:
     así el hover responde al instante y nunca hereda el retraso de entrada
     (antes el transitionDelay inline también demoraba el hover).
   - Sin filter: blur() ni scale(): ambos obligan a re-rasterizar toda la tarjeta.
 */
-.proyect-card {
+.project-card {
   opacity: 0;
   translate: 0 24px;
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.proyect-card[data-visible] {
-  animation: proyect-card-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
+.project-card[data-visible] {
+  animation: project-card-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
 }
 
 @media (hover: hover) {
-  .proyect-card[data-visible]:hover {
+  .project-card[data-visible]:hover {
     transform: translateY(-4px);
   }
 }
 
-@keyframes proyect-card-in {
+@keyframes project-card-in {
   from {
     opacity: 0;
     translate: 0 24px;
@@ -135,7 +135,7 @@ section[tabindex="-1"]:focus {
 }
 
 /* Fundido corto de la lista al cambiar de filtro */
-.proyect-list {
+.project-list {
   animation: fade-in 0.2s ease-out both;
 }
 
@@ -243,7 +243,7 @@ section[tabindex="-1"]:focus {
   }
 
   .timeline-item,
-  .proyect-card,
+  .project-card,
   .skill-chip {
     opacity: 1;
     filter: none;

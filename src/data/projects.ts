@@ -1,56 +1,56 @@
-import coverLoNuestro from "../imgs/project2-img1.webp";
-import loNuestro2 from "../imgs/project2-img2.webp";
-import loNuestro3 from "../imgs/project2-img3.webp";
-import loNuestro4 from "../imgs/project2-img4.webp";
+import coverLoNuestro from "../assets/imgs/project2-img1.webp";
+import loNuestro2 from "../assets/imgs/project2-img2.webp";
+import loNuestro3 from "../assets/imgs/project2-img3.webp";
+import loNuestro4 from "../assets/imgs/project2-img4.webp";
 
 // Casa Buffa (e-commerce) queda fuera por ahora; sus capturas son project3-img*.webp
 
-import coverEnerkits from "../imgs/project1-img1.webp";
-import enerkits2 from "../imgs/project1-img2.webp";
-import enerkits3 from "../imgs/project1-img3.webp";
-import enerkits4 from "../imgs/project1-img4.webp";
+import coverEnerkits from "../assets/imgs/project1-img1.webp";
+import enerkits2 from "../assets/imgs/project1-img2.webp";
+import enerkits3 from "../assets/imgs/project1-img3.webp";
+import enerkits4 from "../assets/imgs/project1-img4.webp";
 
-import coverGastos from "../imgs/project4-img1.webp";
-import gastos2 from "../imgs/project4-img2.webp";
-import gastos3 from "../imgs/project4-img3.webp";
-import gastos4 from "../imgs/project4-img4.webp";
+import coverGastos from "../assets/imgs/project4-img1.webp";
+import gastos2 from "../assets/imgs/project4-img2.webp";
+import gastos3 from "../assets/imgs/project4-img3.webp";
+import gastos4 from "../assets/imgs/project4-img4.webp";
 
-import coverTuTurnoYa from "../imgs/project5-img1.webp";
-import tuTurnoYa2 from "../imgs/project5-img2.webp";
-import tuTurnoYa3 from "../imgs/project5-img3.webp";
-import tuTurnoYa4 from "../imgs/project5-img4.webp";
+import coverTuTurnoYa from "../assets/imgs/project5-img1.webp";
+import tuTurnoYa2 from "../assets/imgs/project5-img2.webp";
+import tuTurnoYa3 from "../assets/imgs/project5-img3.webp";
+import tuTurnoYa4 from "../assets/imgs/project5-img4.webp";
 
-import coverCanchita from "../imgs/project6-img1.webp";
-import canchita2 from "../imgs/project6-img2.webp";
-import canchita3 from "../imgs/project6-img3.webp";
-import canchita4 from "../imgs/project6-img4.webp";
+import coverCanchita from "../assets/imgs/project6-img1.webp";
+import canchita2 from "../assets/imgs/project6-img2.webp";
+import canchita3 from "../assets/imgs/project6-img3.webp";
+import canchita4 from "../assets/imgs/project6-img4.webp";
 
 /**
  * - finished:    terminado y publicado para un cliente
  * - in-progress: en desarrollo (con demo online)
  * - educational: proyecto académico
  */
-export type ProyectState = "finished" | "in-progress" | "educational";
+export type ProjectState = "finished" | "in-progress" | "educational";
 
-export type ProyectCategory = "Frontend" | "Fullstack";
+export type ProjectCategory = "Frontend" | "Fullstack";
 
-export type Proyect = {
+export type Project = {
   id: number;
   title: string;
   description: string;
   /** Tecnologías principales (3-4), de frontend a backend */
   stack: string[];
   images: string[];
-  category: ProyectCategory;
+  category: ProjectCategory;
   /** Sitio o demo publicada ("" si no hay) */
   url: string;
   /** Repositorio público ("" si es privado) */
   code: string;
-  state: ProyectState;
+  state: ProjectState;
 };
 
 // El orden del arreglo es el orden en pantalla: primero los proyectos terminados
-const proyects: Proyect[] = [
+const projects: Project[] = [
   {
     id: 3,
     title: "Enerkits",
@@ -113,4 +113,4 @@ const proyects: Proyect[] = [
   },
 ];
 
-export default proyects;
+export default projects;

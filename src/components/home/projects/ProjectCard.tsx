@@ -2,23 +2,23 @@ import { useRef, useState } from "react";
 import type { KeyboardEvent, TouchEvent } from "react";
 
 import GithubIcon from "../../../assets/icons/github-svgrepo-com.svg";
-import type { Proyect } from "../../../assets/data/proyects.ts";
+import type { Project } from "../../../data/projects";
 
-type ProyectCardProps = {
-    proyect: Proyect;
+type ProjectCardProps = {
+    project: Project;
     index: number;
 };
 
 // Distancia mínima (px) para considerar un gesto como swipe en mobile
 const SWIPE_THRESHOLD = 40;
 
-function ProyectCard({ proyect, index }: ProyectCardProps) {
+function ProjectCard({ project, index }: ProjectCardProps) {
     const [selected, setSelected] = useState(0);
     const touchStartX = useRef<number | null>(null);
 
-    const total = proyect.images.length;
-    const isEducational = proyect.state === "educational";
-    const hasWebsite = proyect.url !== "";
+    const total = project.images.length;
+    const isEducational = project.state === "educational";
+    const hasWebsite = project.url !== "";
 
     const prev = () => setSelected((s) => (s - 1 + total) % total);
     const next = () => setSelected((s) => (s + 1) % total);
@@ -47,18 +47,18 @@ function ProyectCard({ proyect, index }: ProyectCardProps) {
     };
 
     return (
-        // La aparición la controla PrintProyects (un único IntersectionObserver
+        // La aparición la controla ProjectList (un único IntersectionObserver
         // compartido que agrega data-visible), así evitamos un re-render por tarjeta.
         <article
-            className={`proyect-card flex flex-col md:flex-row gap-10 md:gap-4 py-5 border-b-2 border-gray-300 dark:border-gray-900 ${index % 2 === 0 ? "md:flex-row-reverse" : ""}`}
+            className={`project-card flex flex-col md:flex-row gap-10 md:gap-4 py-5 border-b-2 border-gray-300 dark:border-gray-900 ${index % 2 === 0 ? "md:flex-row-reverse" : ""}`}
         >
             <div className="flex-1 flex flex-col justify-between gap-3 md:gap-0 ">
                 <div>
                     <h3 className="urbanist font-bold text-2xl dark:text-white">
-                        {proyect.title}
+                        {project.title}
                     </h3>
                     <p className="open-sans text-sm md:text-xs lg:text-sm">
-                        {proyect.description}
+                        {project.description}
                     </p>
                 </div>
                 {/* Pie de la tarjeta: botones a un lado, tecnologías al otro */}
@@ -67,19 +67,19 @@ function ProyectCard({ proyect, index }: ProyectCardProps) {
                     {hasWebsite && (
                         <div>
                             <a
-                                href={proyect.url}
+                                href={project.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className={`urbanist font-bold px-3 py-1.5 rounded-full text-white dark:text-[#121820] transition-[scale,background-color] duration-200 ease-out hover:scale-105 active:scale-95 inline-block ${proyect.state === "finished" ? "bg-[#087EA4] hover:bg-[#066686] dark:bg-[#58C4DC] dark:hover:bg-[#3998B6]" : "bg-gray-600 hover:bg-gray-700 dark:bg-gray-400 dark:hover:bg-gray-300"}`}
+                                className={`urbanist font-bold px-3 py-1.5 rounded-full text-white dark:text-[#121820] transition-[scale,background-color] duration-200 ease-out hover:scale-105 active:scale-95 inline-block ${project.state === "finished" ? "bg-[#087EA4] hover:bg-[#066686] dark:bg-[#58C4DC] dark:hover:bg-[#3998B6]" : "bg-gray-600 hover:bg-gray-700 dark:bg-gray-400 dark:hover:bg-gray-300"}`}
                             >
-                                {proyect.state === "finished" ? "Visitar sitio" : "Ver demo"}
-                                <span className="sr-only"> de {proyect.title} (se abre en una pestaña nueva)</span>
+                                {project.state === "finished" ? "Visitar sitio" : "Ver demo"}
+                                <span className="sr-only"> de {project.title} (se abre en una pestaña nueva)</span>
                             </a>
                         </div>
                     )}
-                    {proyect.code !== "" && (
+                    {project.code !== "" && (
                         <a
-                            href={proyect.code}
+                            href={project.code}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex flex-row items-center gap-1 dark:bg-[#121820] bg-gray-300 px-3 py-1.5 rounded-full cursor-pointer transition-[scale,background-color] duration-200 ease-out hover:scale-105 active:scale-95 dark:hover:bg-[#1a2530] hover:bg-gray-400"
@@ -94,13 +94,13 @@ function ProyectCard({ proyect, index }: ProyectCardProps) {
                                 className="h-5 w-5 dark:invert"
                             />
                             <span className="urbanist font-bold">Código</span>
-                            <span className="sr-only"> de {proyect.title} en GitHub (se abre en una pestaña nueva)</span>
+                            <span className="sr-only"> de {project.title} en GitHub (se abre en una pestaña nueva)</span>
                         </a>
                     )}
                 </div>
                 <p className="open-sans text-xs font-semibold text-gray-500 dark:text-gray-400">
                     <span className="sr-only">Tecnologías: </span>
-                    {proyect.stack.join(" · ")}
+                    {project.stack.join(" · ")}
                 </p>
                 </div>
             </div>
@@ -111,7 +111,7 @@ function ProyectCard({ proyect, index }: ProyectCardProps) {
                 className="relative w-full md:max-w-90 lg:max-w-110"
                 role="group"
                 aria-roledescription="carrusel"
-                aria-label={`Capturas de ${proyect.title}`}
+                aria-label={`Capturas de ${project.title}`}
                 onKeyDown={total > 1 ? onKeyDown : undefined}
             >
                 {/* Anuncia el cambio de imagen a lectores de pantalla */}
@@ -129,11 +129,11 @@ function ProyectCard({ proyect, index }: ProyectCardProps) {
                         className="project-track flex h-full"
                         style={{ transform: `translate3d(${-selected * 100}%, 0, 0)` }}
                     >
-                        {proyect.images.map((src, i) => (
+                        {project.images.map((src, i) => (
                             <img
                                 key={src}
                                 src={src}
-                                alt={`${proyect.title} - captura ${i + 1} de ${total}`}
+                                alt={`${project.title} - captura ${i + 1} de ${total}`}
                                 aria-hidden={i !== selected}
                                 width={1280}
                                 height={720}
@@ -146,7 +146,7 @@ function ProyectCard({ proyect, index }: ProyectCardProps) {
                     </div>
                 </div>
 
-                {proyect.state !== "finished" && (
+                {project.state !== "finished" && (
                     <span
                         className={`absolute top-3 left-3 rounded-full border px-3 py-1 text-xs open-sans ${isEducational ? "border-[#259E93] bg-[#E3F6F5] text-[#176b68] dark:border-[#62c9c0] dark:bg-[#163c3d] dark:text-[#D1F4F1]" : "border-[#176b68] bg-[#176b68] text-white"}`}
                     >
@@ -175,7 +175,7 @@ function ProyectCard({ proyect, index }: ProyectCardProps) {
                             ›
                         </button>
                         <div className="absolute bottom-3 left-1/2 h-1.5 w-14 -translate-x-1/2">
-                            {proyect.images.map((_, i) => (
+                            {project.images.map((_, i) => (
                                 <button
                                     type="button"
                                     key={i}
@@ -203,4 +203,4 @@ function ProyectCard({ proyect, index }: ProyectCardProps) {
     );
 }
 
-export default ProyectCard;
+export default ProjectCard;

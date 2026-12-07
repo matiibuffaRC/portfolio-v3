@@ -1,15 +1,15 @@
 // Imports Header componentes
-import Header from "./components/header/Header.tsx";
+import Header from "./components/header/Header";
 //
 
-// Import inicie components
-import Inicie from "./components/Home/Inicie.tsx";
-import Proyects from "./components/Home/proyects/Proyects.tsx";
-import Experience from "./components/Home/Experience.tsx";
-import AboutMe from "./components/Home/AboutMe.tsx";
-import TechCarousel from "./components/Home/Techcarousel.tsx";
-import Footer from "./components/footer/footer.tsx";
-import Contact from "./components/Home/Contact.tsx";
+// Secciones del home
+import Hero from "./components/home/Hero";
+import Projects from "./components/home/projects/Projects";
+import Experience from "./components/home/Experience";
+import AboutMe from "./components/home/AboutMe";
+import TechCarousel from "./components/home/TechCarousel";
+import Footer from "./components/footer/Footer";
+import Contact from "./components/home/Contact";
 //
 
 // Import dependencias de react
@@ -47,8 +47,8 @@ function App() {
             </a>
             <Header open={open} setOpen={setOpen} dark={dark} setDark={setDark} />
             <main id="contenido-principal" tabIndex={-1}>
-                <Inicie />
-                <Proyects />
+                <Hero />
+                <Projects />
                 <Experience />
                 <AboutMe />
 

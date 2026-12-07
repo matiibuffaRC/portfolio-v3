@@ -32,11 +32,11 @@ Portfolio personal de **Matías Buffa**, desarrollador Full Stack y estudiante d
 Requiere Node.js 20 o superior.
 
 ```bash
-npm install
-npm run dev      # servidor de desarrollo
-npm run build    # build de producción en dist/
-npm run preview  # sirve el build localmente
-npm run lint     # ESLint
+pnpm install
+pnpm dev         # servidor de desarrollo
+pnpm build       # build de producción en dist/
+pnpm preview     # sirve el build localmente
+pnpm lint        # ESLint
 ```
 
 ## Estructura
@@ -44,13 +44,15 @@ npm run lint     # ESLint
 ```
 src/
 ├── assets/
-│   ├── data/          # proyectos y habilidades (contenido editable)
 │   ├── icons/         # íconos y logos de tecnologías
 │   └── imgs/          # capturas de los proyectos
+├── data/              # proyectos y habilidades (contenido editable)
 ├── components/
 │   ├── header/        # header, menú lateral y navegación (scroll spy)
-│   ├── Home/          # secciones de la página
-│   └── footer/
+│   ├── home/          # secciones de la página
+│   │   └── projects/  # sección de proyectos (filtro, lista y tarjetas)
+│   ├── footer/
+│   └── icons.tsx      # íconos SVG como componentes
 ├── App.tsx
 └── index.css
 ```

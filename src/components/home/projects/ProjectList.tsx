@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useRef } from "react";
 
 // Importamos el arreglo con todos los proyectos:
-import proyects from "../../../assets/data/proyects.ts";
+import projects from "../../../data/projects";
 
 // Importamos componentes
-import ProyectCard from "./ProyectCard.tsx";
+import ProjectCard from "./ProjectCard";
 
 // Tipamos los props que pasamos a este componente
-type PrintProyectsProps = {
+type ProjectListProps = {
   optionSelected: string;
 };
 //
@@ -15,13 +15,13 @@ type PrintProyectsProps = {
 // Retraso entre tarjetas que aparecen al mismo tiempo (efecto cascada)
 const STAGGER_MS = 70;
 
-function PrintProyects({ optionSelected }: PrintProyectsProps) {
+function ProjectList({ optionSelected }: ProjectListProps) {
   const listRef = useRef<HTMLDivElement | null>(null);
 
-  const filteredProyects = useMemo(
+  const filteredProjects = useMemo(
     () =>
-      proyects.filter(
-        (proyect) => optionSelected === "Todos" || proyect.category === optionSelected,
+      projects.filter(
+        (project) => optionSelected === "Todos" || project.category === optionSelected,
       ),
     [optionSelected],
   );
@@ -49,22 +49,22 @@ function PrintProyects({ optionSelected }: PrintProyectsProps) {
       { threshold: 0.1, rootMargin: "0px 0px -5% 0px" },
     );
 
-    list.querySelectorAll<HTMLElement>(".proyect-card:not([data-visible])").forEach((card) =>
+    list.querySelectorAll<HTMLElement>(".project-card:not([data-visible])").forEach((card) =>
       observer.observe(card),
     );
 
     return () => observer.disconnect();
-  }, [filteredProyects]);
+  }, [filteredProjects]);
 
   return (
     // La key en el contenedor reinicia la lista al cambiar de filtro,
     // y la clase hace un fundido corto del bloque completo.
-    <div ref={listRef} key={optionSelected} className="proyect-list flex flex-col">
-      {filteredProyects.map((proyect, index) => (
-        <ProyectCard key={proyect.id} proyect={proyect} index={index} />
+    <div ref={listRef} key={optionSelected} className="project-list flex flex-col">
+      {filteredProjects.map((project, index) => (
+        <ProjectCard key={project.id} project={project} index={index} />
       ))}
     </div>
   );
 }
 
-export default PrintProyects;
+export default ProjectList;

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import skills from "../../assets/data/skills.ts";
+import skills from "../../data/skills";
 
 function AboutMe() {
     const sectionRef = useRef(null);

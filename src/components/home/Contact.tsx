@@ -1,5 +1,5 @@
 import { useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
-import CopyButton from './Buttons/copy';
+import CopyButton from './CopyButton';
 
 /* ───────── Configuración: editá esto con tus datos ───────── */
 const CONFIG = {

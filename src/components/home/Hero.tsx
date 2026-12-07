@@ -3,7 +3,7 @@ import ScrollIndicator from "./ScrollIndicator";
 const buttonBase = "max-w-32 flex-1 text-center py-1 rounded-4xl transition-colors text-lg urbanist font-bold select-none";
 const outlineButton = `${buttonBase} border border-[#087EA4] hover:bg-[#087EA4]/10 dark:border-white dark:hover:bg-[#171e27] text-[#087EA4] dark:text-white`;
 
-function Inicie() {
+function Hero() {
     return (
         <section id="inicio" className="scroll-mt-18 dark:bg-[#121820] bg-white p-5 min-h-screen flex flex-col items-center justify-center relative" >
             <div className="flex flex-col items-center gap-2">
@@ -34,4 +34,4 @@ function Inicie() {
     );
 }
 
-export default Inicie;
+export default Hero;
