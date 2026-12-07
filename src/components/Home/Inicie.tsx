@@ -14,8 +14,7 @@ function Inicie() {
                     Desarrollador Full Stack
                 </p>
                 <p className="animate-fade-in-up [animation-delay:300ms] max-w-xl text-center text-[#535b64] dark:text-[#D1D7E0]/80 text-base md:text-lg open-sans">
-                    Construyo sistemas web que resuelven problemas reales de negocio con
-                    Next.js, TypeScript y PostgreSQL.
+                    Construyo sistemas web que resuelven problemas reales de negocios.
                 </p>
 
                 {/* El texto visible coincide con el nombre accesible; el contexto extra va en sr-only. */}
