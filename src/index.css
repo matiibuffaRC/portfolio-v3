@@ -355,19 +355,7 @@ html:has(dialog[open]) {
   }
 }
 
-/* Fondo del hero: grilla con máscara radial + manchas de color */
-.hero-grid {
-  background-image:
-    linear-gradient(to right, rgb(8 126 164 / 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(8 126 164 / 0.08) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 100%);
-}
-.dark .hero-grid {
-  background-image:
-    linear-gradient(to right, rgb(88 196 220 / 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(88 196 220 / 0.07) 1px, transparent 1px);
-}
+/* Fondo del hero: manchas de color */
 .hero-blob {
   position: absolute;
   width: 40rem;
@@ -403,6 +391,21 @@ html:has(dialog[open]) {
   }
   100% {
     transform: translate3d(-2rem, 6rem, 0) scale(0.95);
+  }
+}
+
+/* Ventana de código maximizada: aparece con un pequeño zoom */
+.window-pop {
+  animation: window-pop 0.22s ease-out;
+}
+@keyframes window-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
@@ -457,6 +460,29 @@ html:has(dialog[open]) {
 .process-line {
   transform: scaleX(0);
 }
+/* Acordeón de experiencia: la altura se anima con grid-template-rows (0fr → 1fr) */
+.exp-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease-out;
+}
+.exp-panel[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.exp-panel > div {
+  min-height: 0;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .exp-panel {
+    transition: none;
+  }
+}
+
 .timeline-line.is-drawn {
   transform: scaleY(1);
 }

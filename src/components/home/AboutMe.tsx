@@ -80,7 +80,7 @@ function AboutMe() {
 
                                 <div className="open-sans mt-5 space-y-3 text-sm leading-relaxed text-muted dark:text-gray-300 md:text-base">
                                     <p>
-                                        Soy desarrollador Full Stack y estudiante avanzado de{" "}
+                                        Soy Analista de Sistemas y Procesos, desarrollador Full Stack y estudiante avanzado de{" "}
                                         <strong className="font-semibold text-brand dark:text-brand-dark">Ingeniería en Sistemas de Información</strong>{" "}
                                         en la UTN. Desde 2024 construyo sistemas web para negocios reales: reservas de turnos,
                                         tiendas online, paneles de gestión y sitios institucionales.

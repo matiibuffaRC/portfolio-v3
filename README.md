@@ -1,6 +1,6 @@
 # Portfolio · Matías Buffa
 
-Portfolio personal de **Matías Buffa**, desarrollador Full Stack y estudiante de Ingeniería en Sistemas de Información (UTN).
+Portfolio personal de **Matías Buffa**, Analista de Sistemas y Procesos, desarrollador Full Stack y estudiante de Ingeniería en Sistemas de Información (UTN).
 
 🔗 **Sitio:** [matiibuffa.vercel.app](https://matiibuffa.vercel.app/)
 

@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import { CodeIcon, DatabaseIcon, ServerIcon, SparklesIcon, WebIcon, WrenchIcon } from "../components/icons";
+import { DatabaseIcon, SearchIcon, ServerIcon, WebIcon, WrenchIcon } from "../components/icons";
 
 type SkillCategory = {
     id: number;
@@ -8,42 +8,37 @@ type SkillCategory = {
     technologies: string[];
 };
 
+// Mismas categorías y tecnologías que el CV (public/MatiasBuffaCVP.pdf)
 const skills: SkillCategory[] = [
     {
         id: 1,
-        categoryName: "Lenguajes",
-        icon: CodeIcon,
-        technologies: ["JavaScript", "TypeScript", "SQL"],
+        categoryName: "Análisis de procesos",
+        icon: SearchIcon,
+        technologies: ["BPMN", "UML", "SAP ERP", "Datos maestros (BOM)", "Relevamiento de requerimientos", "Power Query"],
     },
     {
         id: 2,
         categoryName: "Frontend",
         icon: WebIcon,
-        technologies: ["React", "Next.js", "Tailwind CSS", "Bootstrap", "Chakra UI", "Material UI"],
+        technologies: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS"],
     },
     {
         id: 3,
         categoryName: "Backend",
         icon: ServerIcon,
-        technologies: ["Node.js", "Express", "Prisma", "REST APIs", "JWT"],
+        technologies: ["Node.js", "Express.js", "REST APIs", "Prisma"],
     },
     {
         id: 4,
         categoryName: "Bases de datos",
         icon: DatabaseIcon,
-        technologies: ["PostgreSQL", "SQLite", "Supabase", "Firebase"],
+        technologies: ["PostgreSQL", "MySQL", "MongoDB", "Firebase"],
     },
     {
         id: 5,
-        categoryName: "IA aplicada",
-        icon: SparklesIcon,
-        technologies: ["Claude", "Claude Code", "MCP (Model Context Protocol)"],
-    },
-    {
-        id: 6,
-        categoryName: "Herramientas",
+        categoryName: "Herramientas y flujo",
         icon: WrenchIcon,
-        technologies: ["Git", "GitHub", "Vercel", "Docker", "Figma", "Jira"],
+        technologies: ["Git", "GitHub", "Vercel", "Jira", "Figma"],
     },
 ];
 

@@ -24,7 +24,9 @@ function ScrollProgress() {
             const progress = max > 0 ? Math.min(1, window.scrollY / max) : 0;
             barRef.current?.style.setProperty("--progress", String(progress));
             ringRef.current?.style.setProperty("stroke-dashoffset", String(CIRCUMFERENCE * (1 - progress)));
-            setShowTop(window.scrollY > window.innerHeight * 0.8);
+            // Se oculta al llegar al final: ahí el footer ya tiene su propio "Volver arriba"
+            const nearBottom = max - window.scrollY < 160;
+            setShowTop(window.scrollY > window.innerHeight * 0.8 && !nearBottom);
         };
 
         const onScroll = () => {

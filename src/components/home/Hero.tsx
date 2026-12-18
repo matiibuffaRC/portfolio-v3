@@ -26,7 +26,7 @@ function Hero() {
             id="inicio"
             className="spotlight spotlight-lg relative isolate flex min-h-svh scroll-mt-18 items-center justify-center overflow-hidden bg-white px-5 pb-24 pt-32 dark:bg-[#121820] lg:pt-36"
         >
-            {/* Fondo: grilla con máscara + manchas de color que flotan lento */}
+            {/* Fondo: manchas de color que flotan lento */}
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
                 <div className="hero-blob hero-blob-1" />
                 <div className="hero-blob hero-blob-2" />
@@ -34,16 +34,6 @@ function Hero() {
 
             <div className="mx-auto grid w-full max-w-5xl items-center gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-10">
                 <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
-                    {PROFILE.available && (
-                        <p className="animate-fade-in-up urbanist mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-600/25 bg-emerald-50 px-3.5 py-1.5 text-sm font-semibold text-emerald-800 dark:border-emerald-400/25 dark:bg-emerald-400/10 dark:text-emerald-300">
-                            <span className="relative flex size-2.5">
-                                <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-75" />
-                                <span className="relative inline-flex size-2.5 rounded-full bg-emerald-500" />
-                            </span>
-                            Disponible para nuevos proyectos
-                        </p>
-                    )}
-
                     <p className="animate-fade-in-up open-sans text-lg font-semibold text-muted [animation-delay:80ms] dark:text-[#D1D7E0]/80">
                         Hola, soy
                     </p>

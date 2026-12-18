@@ -2,7 +2,7 @@
 export const PROFILE = {
     name: "Matías Buffa",
     firstName: "Matías",
-    role: "Desarrollador Full Stack",
+    role: "Analista de Sistemas y Procesos · Desarrollador Full Stack",
     email: "matbuffa05@gmail.com",
     linkedin: "https://www.linkedin.com/in/mat%C3%ADas-buffa-b4b901358/",
     github: "https://github.com/matiibuffaRC",
@@ -10,7 +10,7 @@ export const PROFILE = {
     cv: "/MatiasBuffaCVP.pdf",
     location: "San Francisco, Córdoba, Argentina",
     /** Inicio de la actividad freelance (se usa para calcular los años de experiencia) */
-    freelanceSince: new Date(2024, 7, 1),
+    freelanceSince: new Date(2024, 3, 1),
     /** Muestra el indicador "Disponible para nuevos proyectos" */
     available: true,
 };
