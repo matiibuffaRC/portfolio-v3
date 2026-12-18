@@ -36,11 +36,11 @@ Extras: barra de progreso de lectura; botón para volver arriba; transición cir
 Requiere Node.js 20 o superior.
 
 ```bash
-npm install
-npm run dev      # servidor de desarrollo
-npm run build    # build de producción en dist/
-npm run preview  # sirve el build localmente
-npm run lint     # ESLint
+pnpm install
+pnpm dev         # servidor de desarrollo
+pnpm build       # build de producción en dist/
+pnpm preview     # sirve el build localmente
+pnpm lint        # ESLint
 ```
 
 ## Estructura
@@ -48,14 +48,17 @@ npm run lint     # ESLint
 ```
 src/
 ├── assets/
-│   ├── data/          # contenido editable: perfil, proyectos, servicios, experiencia, habilidades y tecnologías
 │   ├── icons/         # íconos y logos de tecnologías
 │   └── imgs/          # capturas de los proyectos
+├── data/              # contenido editable: perfil, proyectos, servicios, experiencia, habilidades y tecnologías
 ├── components/
 │   ├── header/        # header, menú lateral y navegación (scroll spy)
-│   ├── Home/          # secciones de la página (hero/ y proyects/ con sus subcomponentes)
+│   ├── home/          # secciones de la página
+│   │   ├── hero/      # piezas del inicio (ventana de código, texto animado)
+│   │   └── projects/  # sección de proyectos (filtro, lista, tarjetas y visor)
 │   ├── ui/            # piezas reutilizables: Reveal, SectionHeading, toasts, progreso
-│   └── footer/
+│   ├── footer/
+│   └── icons.tsx      # íconos SVG como componentes
 ├── hooks/             # useInView, useSpotlight
 ├── App.tsx
 └── index.css

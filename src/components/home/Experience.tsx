@@ -1,4 +1,4 @@
-import experiences, { type ExperienceKind } from "../../assets/data/experience";
+import experiences, { type ExperienceKind } from "../../data/experience";
 import { useInView } from "../../hooks/useInView";
 import { BriefcaseIcon, FlaskIcon, GraduationIcon } from "../icons";
 import SectionHeading from "../ui/SectionHeading";

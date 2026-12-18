@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
 import { LINKS, scrollToSection } from "./navigation";
-import { ThemeButton, type ThemeOrigin } from "./headerShared";
+import { ThemeButton, type ThemeOrigin } from "./HeaderShared";
 import { DownloadIcon, GithubLogo, LinkedinLogo, MailIcon } from "../icons";
-import { PROFILE } from "../../assets/data/profile";
+import { PROFILE } from "../../data/profile";
 import profileImage from "../../assets/profileImg.jpg";
 
 type SidebarProps = {

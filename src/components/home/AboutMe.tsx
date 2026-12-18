@@ -1,5 +1,5 @@
-import skills from "../../assets/data/skills.ts";
-import { PROFILE, yearsSince } from "../../assets/data/profile";
+import skills from "../../data/skills.ts";
+import { PROFILE, yearsSince } from "../../data/profile";
 import { useInView } from "../../hooks/useInView";
 import { BriefcaseIcon, GraduationIcon, MapPinIcon, RocketIcon, SearchIcon, SparklesIcon, CodeIcon } from "../icons";
 import Reveal from "../ui/Reveal";

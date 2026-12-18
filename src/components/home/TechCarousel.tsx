@@ -4,7 +4,7 @@ import {
     frontendTechnologies,
     getIconSrc,
     type TechIcon,
-} from "../../assets/data/technologies";
+} from "../../data/technologies";
 import SectionHeading from "../ui/SectionHeading";
 
 type Direction = "left" | "right";

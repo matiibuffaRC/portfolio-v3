@@ -1,23 +1,23 @@
 // Íconos - Frontend
-import cssIcon from "../icons/techs/css.svg";
-import htmlIcon from "../icons/techs/html.svg";
-import jsIcon from "../icons/techs/js.svg";
-import reactIcon from "../icons/techs/react.svg";
-import nextIcon from "../icons/techs/nextdotjs.svg";
-import tailwindcssIcon from "../icons/techs/tailwindcss.svg";
-import typescriptIcon from "../icons/techs/typescript.svg";
-import materialUI from "../icons/techs/material.svg";
-import figma from "../icons/techs/figma.svg";
-import bootstrap from "../icons/techs/bootstrap.svg";
+import cssIcon from "../assets/icons/techs/css.svg";
+import htmlIcon from "../assets/icons/techs/html.svg";
+import jsIcon from "../assets/icons/techs/js.svg";
+import reactIcon from "../assets/icons/techs/react.svg";
+import nextIcon from "../assets/icons/techs/nextdotjs.svg";
+import tailwindcssIcon from "../assets/icons/techs/tailwindcss.svg";
+import typescriptIcon from "../assets/icons/techs/typescript.svg";
+import materialUI from "../assets/icons/techs/material.svg";
+import figma from "../assets/icons/techs/figma.svg";
+import bootstrap from "../assets/icons/techs/bootstrap.svg";
 
 // Íconos - Backend
-import nodeIcon from "../icons/techs/node.svg";
-import expressjsIcon from "../icons/techs/expressjs.svg";
-import expressjsDarkIcon from "../icons/techs/expressjs_dark.svg";
-import prismaIcon from "../icons/techs/prisma.svg";
-import postgresqlIcon from "../icons/techs/postgresql.svg";
-import firebaseIcon from "../icons/techs/firebase.svg";
-import sqlite from "../icons/techs/sqlite.svg";
+import nodeIcon from "../assets/icons/techs/node.svg";
+import expressjsIcon from "../assets/icons/techs/expressjs.svg";
+import expressjsDarkIcon from "../assets/icons/techs/expressjs_dark.svg";
+import prismaIcon from "../assets/icons/techs/prisma.svg";
+import postgresqlIcon from "../assets/icons/techs/postgresql.svg";
+import firebaseIcon from "../assets/icons/techs/firebase.svg";
+import sqlite from "../assets/icons/techs/sqlite.svg";
 
 export type TechIcon = {
     name: string;

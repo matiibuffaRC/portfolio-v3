@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { CheckIcon, CopyIcon } from "../../icons";
+import { CheckIcon, CopyIcon } from "../icons";
 
 type CopyButtonProps = {
     variant: "default" | "outline";

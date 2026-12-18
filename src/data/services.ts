@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import { CalendarIcon, CartIcon, DashboardIcon, WebIcon } from "../../components/icons.tsx";
+import { CalendarIcon, CartIcon, DashboardIcon, WebIcon } from "../components/icons";
 
 export type Service = {
     title: string;

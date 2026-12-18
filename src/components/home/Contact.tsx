@@ -1,10 +1,10 @@
 import { useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
-import CopyButton from './Buttons/copy';
-import { PROFILE } from "../../assets/data/profile";
+import CopyButton from './CopyButton';
+import { PROFILE } from "../../data/profile";
 import { CheckIcon, ClockIcon, MapPinIcon } from "../icons";
 import Reveal from "../ui/Reveal";
 
-/* ───────── Configuración: los datos personales viven en assets/data/profile.ts ───────── */
+/* ───────── Configuración: los datos personales viven en data/profile.ts ───────── */
 const CONFIG = {
     endpoint: "https://formspree.io/f/xvkzgpwj",
     email: PROFILE.email,

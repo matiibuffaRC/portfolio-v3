@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { PROFILE } from "../../../assets/data/profile";
+import { PROFILE } from "../../../data/profile";
 
 // Colores de resaltado de sintaxis (claro / oscuro)
 const k = "text-[#a626a4] dark:text-[#c678dd]"; // palabras clave

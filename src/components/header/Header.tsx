@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { MenuButton, ThemeButton, type HeaderProps } from "./headerShared";
+import { MenuButton, ThemeButton, type HeaderProps } from "./HeaderShared";
 import { LINKS, scrollToSection, useActiveSection } from "./navigation";
-import Sidebar from "./sidebar";
+import Sidebar from "./Sidebar";
 
 import profileImage from "../../assets/profileImg.jpg";
 

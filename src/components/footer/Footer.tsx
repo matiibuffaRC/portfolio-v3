@@ -1,6 +1,6 @@
 import { LINKS, scrollToSection } from "../header/navigation";
 import { ArrowUpIcon, GithubLogo, LinkedinLogo, MailIcon } from "../icons";
-import { PROFILE } from "../../assets/data/profile";
+import { PROFILE } from "../../data/profile";
 import profileImage from "../../assets/profileImg.jpg";
 
 const iconLinkClass =

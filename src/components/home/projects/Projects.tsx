@@ -1,22 +1,22 @@
 import { useState, type CSSProperties } from "react";
 
-import PrintProyects from "./PrintProyects";
+import ProjectList from "./ProjectList";
 import SectionHeading from "../../ui/SectionHeading";
 import Reveal from "../../ui/Reveal";
-import proyects from "../../../assets/data/proyects";
-import { PROFILE } from "../../../assets/data/profile";
+import projects from "../../../data/projects";
+import { PROFILE } from "../../../data/profile";
 import { ArrowUpRightIcon, GithubLogo } from "../../icons";
 
 const OPTIONS = ["Todos", "Frontend", "Fullstack"] as const;
 
 // Cantidad de proyectos por categoría, para mostrarla en cada botón del filtro
 const COUNTS: Record<string, number> = {
-    Todos: proyects.length,
-    Frontend: proyects.filter((p) => p.category === "Frontend").length,
-    Fullstack: proyects.filter((p) => p.category === "Fullstack").length,
+    Todos: projects.length,
+    Frontend: projects.filter((p) => p.category === "Frontend").length,
+    Fullstack: projects.filter((p) => p.category === "Fullstack").length,
 };
 
-function Proyects() {
+function Projects() {
     const [optionSelected, setOptionSelected] = useState<string>("Todos");
     const selectedIndex = OPTIONS.findIndex((o) => o === optionSelected);
 
@@ -67,7 +67,7 @@ function Proyects() {
                     </div>
                 </Reveal>
 
-                <PrintProyects optionSelected={optionSelected} />
+                <ProjectList optionSelected={optionSelected} />
 
                 <Reveal className="mt-12 text-center">
                     <a
@@ -87,4 +87,4 @@ function Proyects() {
     );
 }
 
-export default Proyects;
+export default Projects;

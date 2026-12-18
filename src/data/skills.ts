@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import { CodeIcon, DatabaseIcon, ServerIcon, SparklesIcon, WebIcon, WrenchIcon } from "../../components/icons.tsx";
+import { CodeIcon, DatabaseIcon, ServerIcon, SparklesIcon, WebIcon, WrenchIcon } from "../components/icons";
 
 type SkillCategory = {
     id: number;

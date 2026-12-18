@@ -1,4 +1,4 @@
-import { processSteps, services } from "../../assets/data/services";
+import { processSteps, services } from "../../data/services";
 import { useInView } from "../../hooks/useInView";
 import { scrollToSection } from "../header/navigation";
 import { ArrowRightIcon, CheckIcon } from "../icons";

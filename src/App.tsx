@@ -3,17 +3,17 @@ import { flushSync } from "react-dom";
 
 // Header y footer
 import Header from "./components/header/Header.tsx";
-import Footer from "./components/footer/footer.tsx";
-import type { ThemeOrigin } from "./components/header/headerShared.tsx";
+import Footer from "./components/footer/Footer.tsx";
+import type { ThemeOrigin } from "./components/header/HeaderShared.tsx";
 
 // Secciones
-import Inicie from "./components/Home/Inicie.tsx";
-import Proyects from "./components/Home/proyects/Proyects.tsx";
-import Services from "./components/Home/Services.tsx";
-import Experience from "./components/Home/Experience.tsx";
-import AboutMe from "./components/Home/AboutMe.tsx";
-import TechCarousel from "./components/Home/Techcarousel.tsx";
-import Contact from "./components/Home/Contact.tsx";
+import Hero from "./components/home/Hero.tsx";
+import Projects from "./components/home/projects/Projects.tsx";
+import Services from "./components/home/Services.tsx";
+import Experience from "./components/home/Experience.tsx";
+import AboutMe from "./components/home/AboutMe.tsx";
+import TechCarousel from "./components/home/TechCarousel.tsx";
+import Contact from "./components/home/Contact.tsx";
 
 // UI global
 import ScrollProgress from "./components/ui/ScrollProgress.tsx";
@@ -92,8 +92,8 @@ function App() {
                 toggleTheme={toggleTheme}
             />
             <main id="contenido-principal" tabIndex={-1}>
-                <Inicie />
-                <Proyects />
+                <Hero />
+                <Projects />
                 <Services />
                 <Experience />
                 <AboutMe />

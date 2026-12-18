@@ -3,7 +3,7 @@ import Typewriter from "./hero/Typewriter";
 import CodeWindow from "./hero/CodeWindow";
 import { scrollToSection } from "../header/navigation";
 import { ArrowRightIcon, DownloadIcon, GithubLogo, LinkedinLogo, MailIcon } from "../icons";
-import { PROFILE } from "../../assets/data/profile";
+import { PROFILE } from "../../data/profile";
 import { copyToClipboard } from "../ui/toast";
 
 const WORDS = [
@@ -20,7 +20,7 @@ const buttonBase =
 const socialClass =
     "grid size-11 place-items-center rounded-full border border-gray-200 bg-white/70 text-ink transition-[color,background-color,border-color,translate] duration-300 hover:-translate-y-0.5 hover:border-brand hover:text-brand dark:border-gray-700 dark:bg-[#151B23]/70 dark:text-[#D1D7E0] dark:hover:border-brand-dark dark:hover:text-brand-dark";
 
-function Inicie() {
+function Hero() {
     return (
         <section
             id="inicio"
@@ -59,7 +59,7 @@ function Inicie() {
                         <strong className="block min-h-[1.65em] text-lg font-bold text-brand dark:text-brand-dark md:text-xl">
                             <Typewriter words={WORDS} />
                         </strong>
-                        que resuelven problemas reales de negocio, desde la idea hasta el deploy.
+                        que resuelven problemas reales de negocios, desde la idea hasta el deploy.
                     </p>
 
                     {/* El texto visible coincide con el nombre accesible; el contexto extra va en sr-only. */}
@@ -118,4 +118,4 @@ function Inicie() {
     );
 }
 
-export default Inicie;
+export default Hero;
