@@ -1,98 +1,109 @@
-import { useEffect, useRef, useState } from "react";
+import experiences, { type ExperienceKind } from "../../assets/data/experience";
+import { useInView } from "../../hooks/useInView";
+import { BriefcaseIcon, FlaskIcon, GraduationIcon } from "../icons";
+import SectionHeading from "../ui/SectionHeading";
 
-type ExperienceItem = {
-    title: string;
-    company: string;
-    date: string;
-    desc: string;
-    highlights?: string[];
+const KIND_ICON: Record<ExperienceKind, typeof BriefcaseIcon> = {
+    work: BriefcaseIcon,
+    research: FlaskIcon,
+    education: GraduationIcon,
 };
 
-// Ordenada de la más reciente / actual a la más antigua
-const experiences: ExperienceItem[] = [
-    {
-        title: "Desarrollador Web Freelance",
-        company: "Proyectos para clientes",
-        date: "Agosto 2024 - Actualidad",
-        desc: "Diseño y desarrollo sitios y sistemas web a medida para negocios locales, desde el relevamiento de requerimientos y el modelado de datos hasta el deploy.",
-        highlights: [
-            "Sistemas de reserva de turnos para peluquerías y predios deportivos con Next.js, PostgreSQL y Prisma, con panel de administración y confirmaciones por email.",
-            "Tienda online con catálogo y filtros, panel de gestión de productos, autenticación por roles con JWT y finalización del pedido por WhatsApp.",
-            "Landing pages responsivas y accesibles con Tailwind CSS, con formularios de contacto que envían correos automáticamente.",
-        ],
-    },
-    {
-        title: "Estudiante investigador",
-        company: "Universidad Tecnológica Nacional",
-        date: "Abril 2025 - Diciembre 2025",
-        desc: "Formé parte de un grupo de investigación que relevó, analizó y documentó procesos de negocio de empresas locales para detectar oportunidades de mejora y digitalización.",
-    },
-];
+const KIND_LABEL: Record<ExperienceKind, string> = {
+    work: "Trabajo",
+    research: "Investigación",
+    education: "Formación",
+};
 
 function Experience() {
-    const sectionRef = useRef<HTMLElement>(null);
-    const [visible, setVisible] = useState(false);
-
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting) setVisible(true);
-            },
-            { threshold: 0.2 },
-        );
-
-        if (sectionRef.current) observer.observe(sectionRef.current);
-
-        return () => observer.disconnect();
-    }, []);
+    const [listRef, visible] = useInView<HTMLOListElement>({ threshold: 0.1 });
 
     return (
-        <section id="experiencia" ref={sectionRef} className="scroll-mt-18 dark:bg-[#121820] bg-[#f9fafc] py-17.5 px-5">
-            <div className="m-auto flex flex-col items-center lg:max-w-5xl">
-                <h2 className="urbanist font-bold text-[#087EA4] dark:text-[#58C4DC] text-4xl uppercase w-full pb-3">
-                    Experiencia
-                </h2>
+        <section
+            id="experiencia"
+            aria-labelledby="experiencia-titulo"
+            className="scroll-mt-18 bg-[#f9fafc] px-5 py-20 dark:bg-[#121820] md:py-24"
+        >
+            <div className="mx-auto w-full max-w-5xl">
+                <SectionHeading
+                    id="experiencia-titulo"
+                    eyebrow="Trayectoria"
+                    title={
+                        <>
+                            Experiencia y <span className="text-gradient">formación</span>
+                        </>
+                    }
+                    description="Combino el trabajo con clientes reales con una formación de ingeniería que me enseñó a entender el problema antes de escribir código."
+                />
 
-                {/* Línea de tiempo hecha con Tailwind (antes @mui/lab) */}
-                <ol className="w-full md:max-w-200 pt-4">
-                    {experiences.map((exp, index) => (
-                        <li
-                            key={exp.title}
-                            className={`timeline-item ${visible ? "show" : ""} relative pl-8 pb-10 last:pb-0`}
-                            style={{ transitionDelay: `${index * 0.15}s` }}
-                        >
-                            {/* Conector (no se dibuja después del último ítem) */}
-                            {index < experiences.length - 1 && (
-                                <span aria-hidden="true" className="absolute left-[5px] top-4 bottom-0 w-0.5 bg-[#087EA4] dark:bg-[#58C4DC]" />
-                            )}
-                            {/* Punto */}
-                            <span aria-hidden="true" className="absolute left-0 top-1.5 h-3 w-3 rounded-full bg-[#087EA4] dark:bg-[#58C4DC]" />
+                <ol ref={listRef} className="relative mx-auto max-w-3xl">
+                    {/* Línea vertical que se dibuja de arriba hacia abajo al entrar en pantalla */}
+                    <span
+                        aria-hidden="true"
+                        className={`timeline-line absolute bottom-6 left-5.5 top-6 w-0.5 origin-top bg-linear-to-b from-brand via-[#259E93] to-gray-300 dark:from-brand-dark dark:via-[#62c9c0] dark:to-gray-700 ${visible ? "is-drawn" : ""}`}
+                    />
 
-                            <h3 className="urbanist font-bold text-xl md:text-2xl text-[#243054] dark:text-white">
-                                {exp.title}
-                            </h3>
+                    {experiences.map((exp, index) => {
+                        const Icon = KIND_ICON[exp.kind];
+                        return (
+                            <li
+                                key={exp.title}
+                                className={`timeline-item ${visible ? "show" : ""} relative pb-12 pl-16 last:pb-0`}
+                                style={{ transitionDelay: `${index * 0.18}s` }}
+                            >
+                                {/* Ícono sobre la línea */}
+                                <span
+                                    aria-hidden="true"
+                                    className="absolute left-0 top-1 grid size-11.5 place-items-center rounded-full border-2 border-brand bg-white text-brand shadow-md dark:border-brand-dark dark:bg-[#151B23] dark:text-brand-dark"
+                                >
+                                    <Icon className="h-5 w-5" />
+                                </span>
 
-                            <p className="urbanist font-bold text-base md:text-lg text-[#087EA4] dark:text-[#58C4DC]">
-                                {exp.company}
-                            </p>
+                                <article className="pt-1.5">
+                                    <div className="flex flex-wrap items-center gap-2 text-xs">
+                                        <span className="open-sans font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                                            {KIND_LABEL[exp.kind]}
+                                        </span>
+                                        {exp.current && (
+                                            <span className="open-sans inline-flex items-center gap-1.5 rounded-full border border-emerald-600/25 bg-emerald-50 px-2 py-0.5 font-semibold text-emerald-800 dark:border-emerald-400/25 dark:bg-emerald-400/10 dark:text-emerald-300">
+                                                <span className="size-1.5 rounded-full bg-emerald-500" />
+                                                Actual
+                                            </span>
+                                        )}
+                                    </div>
 
-                            <p className="urbanist font-semibold text-base md:text-lg text-gray-600 dark:text-gray-400">
-                                {exp.date}
-                            </p>
+                                    <div className="mt-2 flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between md:gap-4">
+                                        <h3 className="urbanist text-xl font-bold text-ink dark:text-white md:text-2xl">{exp.title}</h3>
+                                        <p className="urbanist shrink-0 text-sm font-semibold text-gray-500 dark:text-gray-400">{exp.date}</p>
+                                    </div>
+                                    <p className="urbanist text-base font-bold text-brand dark:text-brand-dark">{exp.company}</p>
 
-                            <p className="urbanist text-sm md:text-base font-semibold leading-relaxed text-gray-600 dark:text-gray-300">
-                                {exp.desc}
-                            </p>
+                                    <p className="open-sans mt-3 text-sm leading-relaxed text-muted dark:text-gray-300 md:text-base">{exp.desc}</p>
 
-                            {exp.highlights && (
-                                <ul className="urbanist mt-2 list-disc space-y-1 pl-5 text-sm md:text-base leading-relaxed text-gray-600 marker:text-[#087EA4] dark:text-gray-300 dark:marker:text-[#58C4DC]">
-                                    {exp.highlights.map((item) => (
-                                        <li key={item}>{item}</li>
-                                    ))}
-                                </ul>
-                            )}
-                        </li>
-                    ))}
+                                    {exp.highlights && (
+                                        <ul className="open-sans mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted marker:text-brand dark:text-gray-300 dark:marker:text-brand-dark">
+                                            {exp.highlights.map((item) => (
+                                                <li key={item}>{item}</li>
+                                            ))}
+                                        </ul>
+                                    )}
+
+                                    {exp.tags && (
+                                        <ul aria-label="Habilidades aplicadas" className="mt-4 flex flex-wrap gap-1.5">
+                                            {exp.tags.map((tag) => (
+                                                <li
+                                                    key={tag}
+                                                    className="open-sans rounded-full bg-brand/8 px-2.5 py-1 text-xs font-semibold text-brand dark:bg-brand-dark/10 dark:text-brand-dark"
+                                                >
+                                                    {tag}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    )}
+                                </article>
+                            </li>
+                        );
+                    })}
                 </ol>
             </div>
         </section>

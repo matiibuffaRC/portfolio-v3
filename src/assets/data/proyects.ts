@@ -37,7 +37,11 @@ export type ProyectCategory = "Frontend" | "Fullstack";
 export type Proyect = {
   id: number;
   title: string;
+  /** Rubro o tipo de proyecto, se muestra arriba del título */
+  kind: string;
   description: string;
+  /** 2-3 funcionalidades o logros destacados */
+  highlights: string[];
   /** Tecnologías principales (3-4), de frontend a backend */
   stack: string[];
   images: string[];
@@ -54,8 +58,14 @@ const proyects: Proyect[] = [
   {
     id: 3,
     title: "Enerkits",
+    kind: "Energía solar · Cliente",
     description:
-      "Sitio web para una empresa de paneles solares y soluciones energéticas residenciales. Incluye un catálogo interactivo de productos y kits con precios, y permite iniciar la compra directamente por WhatsApp.",
+      "Sitio web para una empresa de paneles solares y soluciones energéticas residenciales, pensado para que el cliente compare productos y pida su kit sin vueltas.",
+    highlights: [
+      "Catálogo interactivo de productos y kits con precios",
+      "Inicio de la compra directo por WhatsApp",
+      "Diseño responsive con foco en la conversión",
+    ],
     stack: ["React", "TypeScript", "Tailwind CSS"],
     images: [coverEnerkits, enerkits2, enerkits3, enerkits4],
     category: "Frontend",
@@ -65,9 +75,15 @@ const proyects: Proyect[] = [
   },
   {
     id: 1,
-    title: "Complejo de alojamiento Lo Nuestro",
+    title: "Complejo Lo Nuestro",
+    kind: "Turismo · Cliente",
     description:
-      "Sitio web para un complejo de alojamiento en una zona turística. Presenta las comodidades, la ubicación y los medios de contacto para que los visitantes coordinen su reserva fácilmente por WhatsApp.",
+      "Sitio web para un complejo de alojamiento en una zona turística. Muestra lo que ofrece el lugar y facilita que los visitantes coordinen su estadía.",
+    highlights: [
+      "Presentación de las comodidades y servicios del complejo",
+      "Ubicación y medios de contacto siempre a mano",
+      "Reservas coordinadas por WhatsApp en un clic",
+    ],
     stack: ["React", "Tailwind CSS"],
     images: [coverLoNuestro, loNuestro2, loNuestro3, loNuestro4],
     category: "Frontend",
@@ -78,8 +94,14 @@ const proyects: Proyect[] = [
   {
     id: 6,
     title: "Canchita | Turnos",
+    kind: "Reservas deportivas",
     description:
-      "Sistema de reservas para predios deportivos: el usuario elige el predio, la cancha, la fecha y el horario que más le convienen. El administrador cuenta con un dashboard de sus predios y canchas, y un calendario con la agenda de todas las canchas para el día seleccionado.",
+      "Sistema de reservas para predios deportivos: el jugador elige predio, cancha, fecha y horario, y el dueño gestiona todo desde su propio panel.",
+    highlights: [
+      "Reserva guiada por predio, cancha, fecha y horario",
+      "Dashboard para administrar predios y canchas",
+      "Calendario con la agenda de todas las canchas del día",
+    ],
     stack: ["Next.js", "PostgreSQL", "Prisma"],
     images: [coverCanchita, canchita2, canchita3, canchita4],
     category: "Fullstack",
@@ -90,8 +112,14 @@ const proyects: Proyect[] = [
   {
     id: 5,
     title: "TuTurnoYa",
+    kind: "Peluquerías · Gestión de turnos",
     description:
-      "Sistema de gestión de turnos para peluquerías. Permite elegir sucursal, barbero y servicio, y consultar los horarios disponibles en tiempo real. Incluye un panel para cada barbero, un dashboard de administración general y autenticación con JWT.",
+      "Sistema de turnos para peluquerías con varias sucursales, barberos y servicios, con paneles separados para cada rol.",
+    highlights: [
+      "Turnos por sucursal, barbero y servicio",
+      "Horarios disponibles en tiempo real",
+      "Panel por barbero, dashboard general y autenticación con JWT",
+    ],
     stack: ["React", "Express", "Prisma", "SQLite"],
     images: [coverTuTurnoYa, tuTurnoYa2, tuTurnoYa3, tuTurnoYa4],
     category: "Fullstack",
@@ -102,8 +130,14 @@ const proyects: Proyect[] = [
   {
     id: 4,
     title: "Gestor de gastos",
+    kind: "Finanzas personales · UTN",
     description:
-      "Aplicación de finanzas personales hecha como trabajo práctico universitario. Registra ingresos y gastos, controla un presupuesto mensual con alertas y muestra estadísticas con gráficos, búsqueda, filtros combinables y exportación a CSV.",
+      "Aplicación de finanzas personales hecha como trabajo práctico universitario para registrar ingresos y gastos y entender a dónde va la plata.",
+    highlights: [
+      "Presupuesto mensual con alertas",
+      "Estadísticas con gráficos interactivos",
+      "Búsqueda, filtros combinables y exportación a CSV",
+    ],
     stack: ["React", "Tailwind CSS", "Recharts"],
     images: [coverGastos, gastos2, gastos3, gastos4],
     category: "Frontend",

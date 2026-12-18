@@ -1,6 +1,14 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Tokens de color de la marca: text-brand, bg-brand-dark, text-ink, text-muted, etc. */
+@theme {
+  --color-brand: #087ea4;
+  --color-brand-dark: #58c4dc;
+  --color-ink: #151b23;
+  --color-muted: #535b64;
+}
+
 ::selection {
   background-color: #087ea4;
   color: #fff;
@@ -83,7 +91,7 @@ section[tabindex="-1"]:focus {
 
 .timeline-item {
   opacity: 0;
-  transform: translate3d(0, -24px, 0);
+  transform: translate3d(-24px, 0, 0);
 
   transition:
     opacity 0.6s ease-out,
@@ -227,9 +235,341 @@ section[tabindex="-1"]:focus {
   }
 }
 
+/* ───────── Efectos nuevos ───────── */
+
+/* Las animaciones de entrada laterales no deben generar scroll horizontal */
+main {
+  overflow-x: clip;
+}
+
+/* Bloquea el scroll de la página mientras hay un diálogo modal abierto (visor, buscador) */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Transición de tema: el CSS por defecto del navegador hace un fundido cruzado;
+   lo reemplazamos por el círculo que anima App.tsx */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Aparición genérica al hacer scroll (componente <Reveal>) */
+[data-reveal] {
+  opacity: 0;
+  transition:
+    opacity 0.7s ease-out,
+    translate 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal="up"] {
+  translate: 0 28px;
+}
+[data-reveal="left"] {
+  translate: -32px 0;
+}
+[data-reveal="right"] {
+  translate: 32px 0;
+}
+[data-reveal="scale"] {
+  scale: 0.95;
+}
+[data-reveal][data-shown] {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+
+/* Texto con degradado animado */
+.text-gradient {
+  background-image: linear-gradient(90deg, #087ea4, #259e93, #0b9bc4, #087ea4);
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-pan 8s linear infinite;
+}
+.dark .text-gradient {
+  background-image: linear-gradient(90deg, #58c4dc, #8be3d9, #7fd4ff, #58c4dc);
+}
+@keyframes gradient-pan {
+  to {
+    background-position: 250% center;
+  }
+}
+
+/* Spotlight: brillo radial que sigue al puntero (posición en --mx / --my, ver useSpotlight) */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    var(--spot-size, 360px) circle at var(--mx, 50%) var(--my, 50%),
+    rgb(8 126 164 / 0.1),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease-out;
+}
+.dark .spotlight::before {
+  background: radial-gradient(
+    var(--spot-size, 360px) circle at var(--mx, 50%) var(--my, 50%),
+    rgb(88 196 220 / 0.09),
+    transparent 70%
+  );
+}
+.spotlight-lg {
+  --spot-size: 700px;
+}
+@media (hover: hover) {
+  .spotlight:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Tarjetas que se elevan al pasar el mouse */
+.card-lift {
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease-out,
+    border-color 0.3s ease-out;
+}
+@media (hover: hover) {
+  .card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -20px rgb(8 126 164 / 0.25);
+    border-color: rgb(8 126 164 / 0.3);
+  }
+  .dark .card-lift:hover {
+    box-shadow: 0 20px 40px -20px rgb(0 0 0 / 0.6);
+    border-color: rgb(88 196 220 / 0.25);
+  }
+}
+
+/* Fondo del hero: grilla con máscara radial + manchas de color */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgb(8 126 164 / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(8 126 164 / 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 100%);
+}
+.dark .hero-grid {
+  background-image:
+    linear-gradient(to right, rgb(88 196 220 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(88 196 220 / 0.07) 1px, transparent 1px);
+}
+.hero-blob {
+  position: absolute;
+  width: 40rem;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgb(8 126 164 / 0.2), transparent 65%);
+  animation: blob-float 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.hero-blob-1 {
+  top: -14rem;
+  left: -12rem;
+}
+.hero-blob-2 {
+  bottom: -18rem;
+  right: -12rem;
+  background: radial-gradient(circle, rgb(37 158 147 / 0.16), transparent 65%);
+  animation-duration: 24s;
+  animation-delay: -8s;
+}
+.dark .hero-blob-1 {
+  background: radial-gradient(circle, rgb(88 196 220 / 0.14), transparent 65%);
+}
+.dark .hero-blob-2 {
+  background: radial-gradient(circle, rgb(98 201 192 / 0.1), transparent 65%);
+}
+@keyframes blob-float {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5rem, 3rem, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-2rem, 6rem, 0) scale(0.95);
+  }
+}
+
+/* Ventana de código del hero: flota suave */
+.code-window {
+  animation: float 7s ease-in-out infinite;
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Cursor parpadeante */
+.typewriter-caret {
+  animation: caret-blink 1s steps(1) infinite;
+}
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Anillo con degradado que gira alrededor de la foto */
+.avatar-ring {
+  background: conic-gradient(from 0deg, #087ea4, #58c4dc, #259e93, #087ea4);
+  animation: spin 6s linear infinite;
+}
+
+/* Barra de progreso de lectura */
+.scroll-progress {
+  transform: scaleX(var(--progress, 0));
+}
+
+/* Fondo deslizante del filtro de proyectos (3 opciones de igual ancho) */
+.filter-pill {
+  width: calc((100% - 0.5rem) / 3);
+  transform: translateX(calc(var(--i, 0) * 100%));
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Línea de tiempo y pasos del proceso que se "dibujan" */
+.timeline-line,
+.process-line {
+  transform: scaleY(0);
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+.process-line {
+  transform: scaleX(0);
+}
+.timeline-line.is-drawn {
+  transform: scaleY(1);
+}
+.process-line.is-drawn {
+  transform: scaleX(1);
+}
+.process-step {
+  opacity: 0;
+  translate: 0 16px;
+  transition:
+    opacity 0.6s ease-out,
+    translate 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.process-step.is-shown {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Brillo que cruza la tarjeta de llamado a la acción */
+.cta-shine {
+  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.18) 50%, transparent 65%);
+  background-size: 250% 100%;
+  animation: shine 5s ease-in-out infinite;
+}
+@keyframes shine {
+  0% {
+    background-position: 150% 0;
+  }
+  60%,
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+/* Bordes difuminados del carrusel de tecnologías */
+.tech-mask {
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+
+/* Visor de capturas */
+.lightbox[open] {
+  animation: fade-in 0.2s ease-out both;
+}
+.lightbox[open]::backdrop {
+  animation: fade-in 0.2s ease-out both;
+}
+.lightbox-img {
+  animation: lightbox-img-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes lightbox-img-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Notificaciones */
+.toast-in {
+  animation: toast-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Check del mensaje enviado */
+.success-pop {
+  animation: success-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes success-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  [data-reveal],
+  .process-step {
+    opacity: 1 !important;
+    translate: none !important;
+    scale: none !important;
+  }
+
+  .timeline-line,
+  .process-line {
+    transform: none !important;
+  }
+
+  .hero-blob,
+  .code-window,
+  .avatar-ring,
+  .text-gradient,
+  .cta-shine {
+    animation: none !important;
   }
 
   *,

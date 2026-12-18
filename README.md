@@ -6,11 +6,15 @@ Portfolio personal de **Matías Buffa**, desarrollador Full Stack y estudiante d
 
 ## Secciones
 
-- **Proyectos:** trabajos para clientes y proyectos académicos, con filtro por categoría, tecnologías usadas, galería de capturas y links al sitio y al código.
-- **Experiencia:** línea de tiempo con experiencia freelance y de investigación.
-- **Sobre mí:** biografía y habilidades técnicas agrupadas por categoría.
+- **Inicio:** presentación con texto animado y una ventana de código decorativa.
+- **Proyectos:** trabajos para clientes y proyectos académicos, con estado, funcionalidades destacadas, filtro por categoría, galería de capturas con visor a pantalla completa y links al sitio y al código.
+- **Servicios:** qué ofrezco a negocios y cómo es el proceso de trabajo, con llamado a la acción.
+- **Experiencia:** línea de tiempo con el trabajo actual, experiencia freelance, investigación y formación.
+- **Sobre mí:** biografía, datos rápidos, enfoque de trabajo y habilidades técnicas agrupadas por categoría.
 - **Tecnologías:** carruseles con las herramientas con las que trabajo.
 - **Contacto:** formulario con validación y protección anti-spam (Formspree), más correo, LinkedIn y GitHub.
+
+Extras: barra de progreso de lectura; botón para volver arriba; transición circular al cambiar de tema y efecto *spotlight* en las tarjetas.
 
 ## Stack
 
@@ -44,13 +48,15 @@ npm run lint     # ESLint
 ```
 src/
 ├── assets/
-│   ├── data/          # proyectos y habilidades (contenido editable)
+│   ├── data/          # contenido editable: perfil, proyectos, servicios, experiencia, habilidades y tecnologías
 │   ├── icons/         # íconos y logos de tecnologías
 │   └── imgs/          # capturas de los proyectos
 ├── components/
 │   ├── header/        # header, menú lateral y navegación (scroll spy)
-│   ├── Home/          # secciones de la página
+│   ├── Home/          # secciones de la página (hero/ y proyects/ con sus subcomponentes)
+│   ├── ui/            # piezas reutilizables: Reveal, SectionHeading, toasts, progreso
 │   └── footer/
+├── hooks/             # useInView, useSpotlight
 ├── App.tsx
 └── index.css
 ```

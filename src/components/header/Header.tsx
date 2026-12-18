@@ -6,7 +6,7 @@ import Sidebar from "./sidebar";
 import profileImage from "../../assets/profileImg.jpg";
 
 // Opción 1: isla flotante. El fondo del link activo se desliza entre secciones.
-function Header({ open, setOpen, dark, setDark }: HeaderProps) {
+function Header({ open, setOpen, dark, toggleTheme }: HeaderProps) {
     const active = useActiveSection();
     const navRef = useRef<HTMLElement>(null);
     const [pill, setPill] = useState({ left: 0, width: 0 });
@@ -38,10 +38,10 @@ function Header({ open, setOpen, dark, setDark }: HeaderProps) {
                     <button type="button" aria-label="Ir a inicio" onClick={() => scrollToSection("inicio")} className="flex items-center gap-3 rounded-full py-0 pl-0 pr-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#087EA4] dark:focus-visible:ring-[#58C4DC]" >
                         <img src={profileImage} alt="" width={40} height={40} decoding="async" className="h-10 w-10 rounded-full shadow-[0_2px_8px_rgba(21,27,35,0.24)]" />
                         <span className="text-left">
-                            <span className="urbanist block text-base font-bold text-[#151B23] dark:text-[#D1D7E0]">
+                            <span className="urbanist block whitespace-nowrap text-base font-bold text-[#151B23] dark:text-[#D1D7E0]">
                                 Matías Buffa
                             </span>
-                            <span className="urbanist block text-[13px] font-semibold text-gray-700 dark:text-[#D1D7E0]/80">
+                            <span className="urbanist block whitespace-nowrap text-[13px] font-semibold text-gray-700 dark:text-[#D1D7E0]/80">
                                 Desarrollador Full Stack
                             </span>
                         </span>
@@ -57,7 +57,7 @@ function Header({ open, setOpen, dark, setDark }: HeaderProps) {
                                 data-id={id}
                                 aria-current={active === id ? "location" : undefined}
                                 onClick={() => scrollToSection(id)}
-                                className={`relative cursor-pointer rounded-full px-5 py-2 text-base font-semibold transition-colors duration-300 ${
+                                className={`relative cursor-pointer rounded-full px-3.5 py-2 text-[15px] font-semibold xl:px-4.5 xl:text-base transition-colors duration-300 ${
                                 active === id
                                     ? "text-[#087EA4] dark:text-[#58C4DC]"
                                     : "text-[#151B23]/70 hover:text-[#151B23] dark:text-[#D1D7E0]/70 dark:hover:text-[#D1D7E0]"
@@ -68,13 +68,13 @@ function Header({ open, setOpen, dark, setDark }: HeaderProps) {
                         ))}
                     </nav>
 
-                    <div className="flex items-center gap-1 border-gray-300 dark:border-gray-700 [&>button]:h-10 [&>button]:w-10 lg:ml-1 lg:justify-self-end lg:border-l lg:pl-2">
-                        <ThemeButton dark={dark} setDark={setDark} />
+                    <div className="flex items-center gap-1 border-gray-300 dark:border-gray-700 lg:ml-1 lg:justify-self-end lg:border-l lg:pl-2">
+                        <ThemeButton dark={dark} toggleTheme={toggleTheme} />
                         <MenuButton open={open} setOpen={setOpen} />
                     </div>
                 </div>
             </header>
-            <Sidebar open={open} setOpen={setOpen} active={active} />
+            <Sidebar open={open} setOpen={setOpen} active={active} dark={dark} toggleTheme={toggleTheme} />
         </>
     );
 }

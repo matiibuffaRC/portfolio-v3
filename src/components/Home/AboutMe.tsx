@@ -1,101 +1,167 @@
-import { useEffect, useRef, useState } from "react";
 import skills from "../../assets/data/skills.ts";
+import { PROFILE, yearsSince } from "../../assets/data/profile";
+import { useInView } from "../../hooks/useInView";
+import { BriefcaseIcon, GraduationIcon, MapPinIcon, RocketIcon, SearchIcon, SparklesIcon, CodeIcon } from "../icons";
+import Reveal from "../ui/Reveal";
+import SectionHeading from "../ui/SectionHeading";
+import profileImage from "../../assets/profileImg.jpg";
+
+const FACTS = [
+    { icon: MapPinIcon, label: "Ubicación", value: "San Francisco, Córdoba" },
+    { icon: GraduationIcon, label: "Formación", value: "Ing. en Sistemas · UTN" },
+    { icon: BriefcaseIcon, label: "Experiencia", value: `Freelance hace ${yearsSince(PROFILE.freelanceSince)}+ años` },
+    { icon: RocketIcon, label: "Actualmente", value: "Analista en Bardó" },
+];
+
+const VALUES = [
+    {
+        icon: SearchIcon,
+        title: "Entender antes de construir",
+        text: "Relevo requerimientos y analizo el proceso del negocio para resolver el problema correcto, no solo el que se ve.",
+    },
+    {
+        icon: CodeIcon,
+        title: "Código que se puede mantener",
+        text: "TypeScript, componentes reutilizables y modelos de datos claros para que el proyecto pueda crecer sin romperse.",
+    },
+    {
+        icon: SparklesIcon,
+        title: "Siempre aprendiendo",
+        text: "Incorporo herramientas nuevas, como la IA aplicada al desarrollo, para trabajar mejor y más rápido.",
+    },
+];
+
+const cardClass =
+    "spotlight card-lift h-full rounded-3xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-[#151B23] md:p-7";
 
 function AboutMe() {
-    const sectionRef = useRef(null);
-    const [visible, setVisible] = useState(false);
-
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting) {
-                setVisible(true);
-                }
-            },
-            {
-                threshold: 0.15, // con 0.5 en pantallas bajas la sección nunca llegaba a verse
-            },
-        );
-
-        if (sectionRef.current) {
-        observer.observe(sectionRef.current);
-        }
-
-        return () => observer.disconnect();
-    }, []);
-
-    const printSkills = skills.map((skill) => {
-        const CategoryIcon = skill.icon;
-        return (
-        <div key={skill.id}>
-            <h4 className="urbanist font-bold text-lg pb-2 dark:text-[#D1D7E0] text-[#535b64] flex flex-row items-center gap-2">
-            <CategoryIcon className="h-5 w-5 text-[#087EA4] dark:text-[#58C4DC]" />
-            {skill.categoryName}
-            </h4>
-
-            <ul className="flex flex-row flex-wrap gap-2">
-            {skill.technologies.map((technology, technologyIndex) => {
-                return (
-                <li key={technology} style={{ animationDelay: `${technologyIndex * 70}ms` }} className={`skill-chip ${visible ? "skill-chip-show" : ""} flex flex-row items-center px-3.5 py-1.5 dark:bg-[#1e242c] bg-gray-300 rounded-full transition-[color,background-color,transform,translate,scale] duration-300 ease-out hover:scale-103 hover:bg-[#087EA4] dark:hover:bg-[#58C4DC] hover:-translate-y-0.5 cursor-default group`} >
-                    <span className="dark:text-[#D1D7E0] text-[#151B23] text-xs font-bold open-sans transition-colors duration-300 group-hover:text-white dark:group-hover:text-[#151B23]">
-                        {technology}
-                    </span>
-                </li>
-                );
-            })}
-            </ul>
-        </div>
-        );
-    });
+    const [skillsRef, skillsVisible] = useInView<HTMLDivElement>({ threshold: 0.2 });
 
     return (
-        <section id="sobre-mi" ref={sectionRef} className="scroll-mt-18 dark:bg-[#121820] bg-[#f9fafc] pt-20 pb-20 px-5 dark:text-[#D1D7E0] text-[#151B23] flex flex-col items-center" >
-            <div>
-                <h2 className="urbanist font-bold text-[#087EA4] dark:text-[#58C4DC] text-4xl uppercase w-full pb-3">
-                    Un poco sobre mí
-                </h2>
-                <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2 md:grid-rows-2 max-w-5xl">
-                    {/* Card izquierda 1 */}
-                    <div className={`border dark:border-gray-800 border-gray-200 p-4 py-5 rounded-2xl shadow md:col-start-1 md:row-start-1 transition-[opacity,translate] duration-700 ease-out ${visible ? "md:opacity-100 md:translate-x-0" : "md:opacity-0 md:-translate-x-20"}`} >
-                        <h3 className="urbanist font-semibold text-2xl w-full dark:text-white">
-                            Biografía
-                        </h3>
+        <section
+            id="sobre-mi"
+            aria-labelledby="sobre-mi-titulo"
+            className="scroll-mt-18 bg-[#F3F4F6] px-5 py-20 text-ink dark:bg-[#212830] dark:text-[#D1D7E0] md:py-24"
+        >
+            <div className="mx-auto w-full max-w-5xl">
+                <SectionHeading
+                    id="sobre-mi-titulo"
+                    eyebrow="Sobre mí"
+                    title={
+                        <>
+                            Un poco <span className="text-gradient">sobre mí</span>
+                        </>
+                    }
+                />
 
-                        <p className="urbanist text-sm md:text-lg">
-                            Soy desarrollador Full Stack y estudiante avanzado de
-                            <span className="text-[#087EA4] dark:text-[#58C4DC] font-semibold"> Ingeniería en Sistemas de Información </span>
-                            en la Universidad Tecnológica Nacional (UTN). Desde 2024 construyo sistemas web
-                            para negocios reales: reservas de turnos, tiendas online y sitios institucionales.
-                        </p>
+                <div className="grid gap-5 lg:grid-cols-2">
+                    <div className="flex flex-col gap-5">
+                        {/* Biografía */}
+                        <Reveal direction="left">
+                            <article className={cardClass}>
+                                <div className="flex items-center gap-4">
+                                    <div className="relative shrink-0">
+                                        <div aria-hidden="true" className="avatar-ring absolute -inset-1 rounded-full" />
+                                        <img
+                                            src={profileImage}
+                                            alt={`Foto de ${PROFILE.name}`}
+                                            width={72}
+                                            height={72}
+                                            loading="lazy"
+                                            decoding="async"
+                                            className="relative size-18 rounded-full border-3 border-white object-cover dark:border-[#151B23]"
+                                        />
+                                    </div>
+                                    <div>
+                                        <h3 className="urbanist text-2xl font-bold text-ink dark:text-white">{PROFILE.name}</h3>
+                                        <p className="urbanist font-semibold text-brand dark:text-brand-dark">{PROFILE.role}</p>
+                                    </div>
+                                </div>
 
-                        <p className="urbanist text-sm md:text-lg pt-2">
-                            Vivo en San Francisco, Córdoba, Argentina, y busco sumarme a un equipo de
-                            desarrollo donde aportar y seguir aprendiendo.
-                        </p>
+                                <div className="open-sans mt-5 space-y-3 text-sm leading-relaxed text-muted dark:text-gray-300 md:text-base">
+                                    <p>
+                                        Soy desarrollador Full Stack y estudiante avanzado de{" "}
+                                        <strong className="font-semibold text-brand dark:text-brand-dark">Ingeniería en Sistemas de Información</strong>{" "}
+                                        en la UTN. Desde 2024 construyo sistemas web para negocios reales: reservas de turnos,
+                                        tiendas online, paneles de gestión y sitios institucionales.
+                                    </p>
+                                    <p>
+                                        Actualmente trabajo como Analista de Sistemas y Procesos en Bardó Colchones y Sommiers, donde
+                                        optimizo procesos productivos con BPMN y SAP ERP y desarrollo herramientas internas. Me gusta
+                                        participar de todo el proceso: del diagnóstico del problema a la implementación de la solución.
+                                    </p>
+                                </div>
+
+                                <dl className="mt-6 grid grid-cols-2 gap-3">
+                                    {FACTS.map(({ icon: Icon, label, value }) => (
+                                        <div key={label} className="rounded-2xl bg-[#f9fafc] p-3 dark:bg-[#121820]">
+                                            <dt className="open-sans flex items-center gap-1.5 text-xs font-semibold text-gray-500 dark:text-gray-400">
+                                                <Icon className="h-3.5 w-3.5 text-brand dark:text-brand-dark" />
+                                                {label}
+                                            </dt>
+                                            <dd className="urbanist mt-0.5 text-sm font-bold text-ink dark:text-white">{value}</dd>
+                                        </div>
+                                    ))}
+                                </dl>
+                            </article>
+                        </Reveal>
+
+                        {/* Enfoque */}
+                        <Reveal direction="left" delay={150}>
+                            <article className={cardClass}>
+                                <h3 className="urbanist text-2xl font-bold text-ink dark:text-white">Cómo pienso el desarrollo</h3>
+                                <ul className="mt-5 space-y-4">
+                                    {VALUES.map(({ icon: Icon, title, text }) => (
+                                        <li key={title} className="flex gap-3">
+                                            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand/10 text-brand dark:bg-brand-dark/10 dark:text-brand-dark">
+                                                <Icon className="h-5 w-5" />
+                                            </span>
+                                            <div>
+                                                <h4 className="urbanist font-bold text-ink dark:text-white">{title}</h4>
+                                                <p className="open-sans text-sm leading-relaxed text-muted dark:text-gray-400">{text}</p>
+                                            </div>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </article>
+                        </Reveal>
                     </div>
 
-                    {/* Card izquierda 2 */}
-                    <div className={` border dark:border-gray-800 border-gray-200 p-4 py-5 rounded-2xl shadow md:col-start-1 md:row-start-2 transition-[opacity,translate] duration-700 ease-out delay-200 ${visible ? "md:opacity-100 md:translate-x-0" : "md:opacity-0 md:-translate-x-20"} `} >
-                        <h3 className="urbanist font-semibold text-2xl dark:text-white">
-                            Ingeniería en Sistemas de Información
-                        </h3>
-
-                        <p className="urbanist text-sm md:text-lg">
-                            La carrera me dio bases sólidas en algoritmos, estructuras de datos,
-                            modelado de sistemas y bases de datos. También me enseñó a relevar
-                            requerimientos y a analizar procesos de negocio antes de escribir código.
-                        </p>
-                    </div>
-
-                    {/* Card derecha */}
-                    <div className={`border dark:border-gray-800 border-gray-200 p-4 py-5 rounded-2xl shadow md:col-start-2 md:row-start-1 md:row-span-2 transition-[opacity,translate] duration-700 ease-out delay-300 ${visible ? "md:opacity-100 md:translate-x-0" : "md:opacity-0 md:translate-x-20"} `} >
-                        <h3 className="urbanist font-bold text-2xl dark:text-white">
-                            Habilidades técnicas
-                        </h3>
-                        <div className="mt-4 flex flex-col gap-6">
-                            {printSkills}
-                        </div>
-                    </div>
+                    {/* Habilidades */}
+                    <Reveal direction="right" delay={200}>
+                        <article className={cardClass}>
+                            <h3 className="urbanist text-2xl font-bold text-ink dark:text-white">Habilidades técnicas</h3>
+                            <p className="open-sans mt-1 text-sm text-muted dark:text-gray-400">
+                                Las herramientas que uso para llevar un proyecto de la idea a producción.
+                            </p>
+                            <div ref={skillsRef} className="mt-6 flex flex-col gap-6">
+                                {skills.map((skill) => {
+                                    const CategoryIcon = skill.icon;
+                                    return (
+                                        <div key={skill.id}>
+                                            <h4 className="urbanist flex items-center gap-2 pb-2 text-lg font-bold text-[#535b64] dark:text-[#D1D7E0]">
+                                                <CategoryIcon className="h-5 w-5 text-brand dark:text-brand-dark" />
+                                                {skill.categoryName}
+                                            </h4>
+                                            <ul className="flex flex-wrap gap-2">
+                                                {skill.technologies.map((technology, technologyIndex) => (
+                                                    <li
+                                                        key={technology}
+                                                        style={{ animationDelay: `${technologyIndex * 70}ms` }}
+                                                        className={`skill-chip ${skillsVisible ? "skill-chip-show" : ""} group flex cursor-default items-center rounded-full bg-gray-200 px-3.5 py-1.5 transition-[color,background-color,translate] duration-300 ease-out hover:-translate-y-0.5 hover:bg-brand dark:bg-[#1e242c] dark:hover:bg-brand-dark`}
+                                                    >
+                                                        <span className="open-sans text-xs font-bold text-ink transition-colors duration-300 group-hover:text-white dark:text-[#D1D7E0] dark:group-hover:text-ink">
+                                                            {technology}
+                                                        </span>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </article>
+                    </Reveal>
                 </div>
             </div>
         </section>

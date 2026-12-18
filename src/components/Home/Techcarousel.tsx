@@ -1,56 +1,13 @@
 import type { CSSProperties } from "react";
-
-// Import de íconos - Frontend
-import cssIcon from "../../assets/icons/techs/css.svg";
-import htmlIcon from "../../assets/icons/techs/html.svg";
-import jsIcon from "../../assets/icons/techs/js.svg";
-import reactIcon from "../../assets/icons/techs/react.svg";
-import nextIcon from "../../assets/icons/techs/nextdotjs.svg";
-import tailwindcssIcon from "../../assets/icons/techs/tailwindcss.svg";
-import typescriptIcon from "../../assets/icons/techs/typescript.svg";
-import materialUI from "../../assets/icons/techs/material.svg";
-import figma from "../../assets/icons/techs/figma.svg";
-import bootstrap from "../../assets/icons/techs/bootstrap.svg";
-
-// Import de íconos - Backend
-import nodeIcon from "../../assets/icons/techs/node.svg";
-import expressjsIcon from "../../assets/icons/techs/expressjs.svg";
-import expressjsDarkIcon from "../../assets/icons/techs/expressjs_dark.svg";
-import prismaIcon from "../../assets/icons/techs/prisma.svg";
-import postgresqlIcon from "../../assets/icons/techs/postgresql.svg";
-import firebaseIcon from "../../assets/icons/techs/firebase.svg";
-import sqlite from "../../assets/icons/techs/sqlite.svg";
-
-type TechIcon = {
-    name: string;
-    light: string; // Ícono por defecto / tema claro
-    dark?: string; // Ícono alternativo para tema oscuro (si existe)
-    invertOnDark?: boolean; // Logos monocromos negros: se invierten en modo oscuro
-};
+import {
+    backendTechnologies,
+    frontendTechnologies,
+    getIconSrc,
+    type TechIcon,
+} from "../../assets/data/technologies";
+import SectionHeading from "../ui/SectionHeading";
 
 type Direction = "left" | "right";
-
-const frontendTechnologies: TechIcon[] = [
-    { name: "HTML", light: htmlIcon },
-    { name: "CSS", light: cssIcon },
-    { name: "JavaScript", light: jsIcon },
-    { name: "TypeScript", light: typescriptIcon },
-    { name: "React", light: reactIcon },
-    { name: "Next.js", light: nextIcon, invertOnDark: true },
-    { name: "Tailwind CSS", light: tailwindcssIcon },
-    { name: "Bootstrap", light: bootstrap },
-    { name: "Material UI", light: materialUI },
-    { name: "Figma", light: figma },
-];
-
-const backendTechnologies: TechIcon[] = [
-    { name: "Node.js", light: nodeIcon },
-    { name: "Express", light: expressjsIcon, dark: expressjsDarkIcon },
-    { name: "Prisma", light: prismaIcon, invertOnDark: true },
-    { name: "PostgreSQL", light: postgresqlIcon },
-    { name: "SQLite", light: sqlite },
-    { name: "Firebase", light: firebaseIcon },
-];
 
 // Cantidad de copias de cada lista. La pista se desplaza exactamente UNA copia
 // (100% / COPIES) por ciclo, así al reiniciar la animación la posición es idéntica
@@ -58,53 +15,53 @@ const backendTechnologies: TechIcon[] = [
 const COPIES = 6;
 
 // Velocidad constante (segundos por ícono), sin importar cuántos tenga la lista
-const SECONDS_PER_ICON = 1.2;
-
-// Devuelve el ícono correcto según el tema activo
-function getIconSrc(tech: TechIcon, dark: boolean) {
-    return dark && tech.dark ? tech.dark : tech.light;
-}
+const SECONDS_PER_ICON = 1.6;
 
 // Carrusel individual, reutilizable para cualquier lista de tecnologías
 function TechCarousel({
     technologies,
     direction = "left",
     dark,
+    label,
 }: {
     technologies: TechIcon[];
     direction?: Direction;
     dark: boolean;
+    label: string;
 }) {
     const trackStyle = {
         "--tech-duration": `${technologies.length * SECONDS_PER_ICON}s`,
     } as CSSProperties;
 
     return (
-        <div className="relative w-full overflow-hidden py-3 md:py-4 bg-gray-100 dark:bg-gray-800">
-            {/* Difuminado en los bordes */}
-            <div className="pointer-events-none absolute inset-0 z-10 bg-linear-to-r from-gray-100 via-transparent to-gray-100 dark:from-gray-800 dark:via-transparent dark:to-gray-800" />
-
+        <div className="tech-mask relative w-full overflow-hidden py-2">
             {/* Pista de íconos. Sin gap entre copias: cada copia lleva su propio
                 padding derecho igual al espacio entre íconos, así todas miden lo mismo. */}
-            <div style={trackStyle} className={`flex w-max items-center tech-track ${direction === "left" ? "tech-track-left" : "tech-track-right"}`}>
+            <div style={trackStyle} className={`tech-track flex w-max items-center ${direction === "left" ? "" : "tech-track-right"}`}>
                 {Array.from({ length: COPIES }, (_, groupIndex) => (
                     <ul
                         key={groupIndex}
-                        className="flex shrink-0 items-center gap-8 pr-8 md:gap-16 md:pr-16"
+                        aria-label={groupIndex === 0 ? label : undefined}
                         aria-hidden={groupIndex !== 0 ? true : undefined}
+                        className="flex shrink-0 items-center gap-4 pr-4 md:gap-5 md:pr-5"
                     >
                         {technologies.map((tech) => (
-                            <li key={tech.name} className="shrink-0">
+                            <li
+                                key={tech.name}
+                                className="flex shrink-0 items-center gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-3 shadow-sm dark:border-gray-800 dark:bg-[#151B23] md:px-5"
+                            >
                                 <img
-                                    title={tech.name}
-                                    alt={groupIndex === 0 ? tech.name : ""}
+                                    alt=""
                                     src={getIconSrc(tech, dark)}
-                                    width={56}
-                                    height={56}
+                                    width={32}
+                                    height={32}
                                     loading="lazy"
                                     decoding="async"
-                                    className={`h-10 w-10 md:h-14 md:w-14 transition-transform duration-300 hover:scale-110 ${tech.invertOnDark ? "dark:invert" : ""}`}
+                                    className={`h-7 w-7 md:h-8 md:w-8 ${tech.invertOnDark ? "dark:invert" : ""}`}
                                 />
+                                <span className="urbanist whitespace-nowrap text-sm font-bold text-ink dark:text-[#D1D7E0] md:text-base">
+                                    {tech.name}
+                                </span>
                             </li>
                         ))}
                     </ul>
@@ -114,12 +71,32 @@ function TechCarousel({
     );
 }
 
-// Componente padre con los dos carruseles
+// Sección con los dos carruseles
 function TechCarousels({ dark }: { dark: boolean }) {
     return (
-        <div className="flex flex-col items-center justify-center gap-3 md:gap-4 w-full max-w-full mx-auto px-4 md:px-0">
-            <TechCarousel technologies={frontendTechnologies} direction="left" dark={dark} />
-            <TechCarousel technologies={backendTechnologies} direction="right" dark={dark} />
+        <section
+            id="tecnologias"
+            aria-labelledby="tecnologias-titulo"
+            className="overflow-hidden bg-[#f9fafc] py-20 dark:bg-[#121820] md:py-24"
+        >
+            <div className="mx-auto w-full max-w-5xl px-5">
+                <SectionHeading
+                    id="tecnologias-titulo"
+                    eyebrow="Stack"
+                    align="center"
+                    title={
+                        <>
+                            Tecnologías con las que <span className="text-gradient">trabajo</span>
+                        </>
+                    }
+                    description="Del frontend a la base de datos: herramientas modernas, probadas y con las que ya construí proyectos reales."
+                />
+            </div>
+
+            <div className="flex flex-col gap-3 md:gap-4">
+                <TechCarousel technologies={frontendTechnologies} direction="left" dark={dark} label="Frontend" />
+                <TechCarousel technologies={backendTechnologies} direction="right" dark={dark} label="Backend y bases de datos" />
+            </div>
 
             {/* Animación del scroll infinito (compartida por ambos carruseles) */}
             <style>{`
@@ -142,7 +119,7 @@ function TechCarousels({ dark }: { dark: boolean }) {
                     .tech-track { animation: none !important; }
                 }
             `}</style>
-        </div>
+        </section>
     );
 }
 

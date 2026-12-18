@@ -1,38 +1,22 @@
+import type { MouseEvent } from "react";
+import { MoonIcon, SunIcon } from "../icons";
+
+export type ThemeOrigin = { x: number; y: number };
+
 export type HeaderProps = {
   open: boolean;
   setOpen: React.Dispatch<React.SetStateAction<boolean>>;
   dark: boolean;
-  setDark: React.Dispatch<React.SetStateAction<boolean>>;
+  /** Cambia el tema; el origen es el punto desde donde se expande la transición circular */
+  toggleTheme: (origin?: ThemeOrigin) => void;
 };
 
-export function ThemeIcon({ dark }: { dark: boolean }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className="h-5 w-5"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      {dark ? (
-        <>
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-        </>
-      ) : (
-        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
-      )}
-    </svg>
-  );
-}
+export function ThemeButton({ dark, toggleTheme }: Pick<HeaderProps, "dark" | "toggleTheme">) {
+  const onClick = (e: MouseEvent<HTMLButtonElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    toggleTheme({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
+  };
 
-export function ThemeButton({
-  dark,
-  setDark,
-}: Pick<HeaderProps, "dark" | "setDark">) {
   return (
     <button
       type="button"
@@ -40,10 +24,16 @@ export function ThemeButton({
       // Con aria-pressed la etiqueta debe ser fija: el estado lo anuncia "presionado / no presionado"
       aria-label="Modo oscuro"
       aria-pressed={dark}
-      onClick={() => setDark(!dark)}
-      className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-[#151B23] transition-colors duration-300 hover:bg-gray-200 dark:text-[#D1D7E0] dark:hover:bg-[#252C34]"
+      onClick={onClick}
+      className="relative flex h-10 w-10 cursor-pointer items-center justify-center overflow-hidden rounded-full text-ink transition-colors duration-300 hover:bg-gray-200 dark:text-[#D1D7E0] dark:hover:bg-[#252C34]"
     >
-      <ThemeIcon dark={dark} />
+      {/* Los dos íconos se cruzan con un giro al cambiar de tema */}
+      <SunIcon
+        className={`absolute h-5 w-5 transition-[rotate,scale,opacity] duration-500 ${dark ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-50 opacity-0"}`}
+      />
+      <MoonIcon
+        className={`absolute h-5 w-5 transition-[rotate,scale,opacity] duration-500 ${dark ? "rotate-90 scale-50 opacity-0" : "rotate-0 scale-100 opacity-100"}`}
+      />
     </button>
   );
 }
@@ -62,7 +52,7 @@ export function MenuButton({
       aria-expanded={open}
       aria-controls="menu-navegacion"
       onClick={() => setOpen(!open)}
-      className="relative z-50 h-9 w-9 cursor-pointer rounded-full lg:hidden"
+      className="relative z-50 h-10 w-10 cursor-pointer rounded-full lg:hidden"
     >
       <span className="absolute left-1/2 top-1/2 block h-5 w-5 -translate-x-1/2 -translate-y-1/2">
       <span

@@ -1,12 +1,15 @@
 import { useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import CopyButton from './Buttons/copy';
+import { PROFILE } from "../../assets/data/profile";
+import { CheckIcon, ClockIcon, MapPinIcon } from "../icons";
+import Reveal from "../ui/Reveal";
 
-/* ───────── Configuración: editá esto con tus datos ───────── */
+/* ───────── Configuración: los datos personales viven en assets/data/profile.ts ───────── */
 const CONFIG = {
     endpoint: "https://formspree.io/f/xvkzgpwj",
-    email: "matbuffa05@gmail.com",
-    linkedin: "https://www.linkedin.com/in/mat%C3%ADas-buffa-b4b901358/",
-    github: "https://github.com/matiibuffaRC",
+    email: PROFILE.email,
+    linkedin: PROFILE.linkedin,
+    github: PROFILE.github,
 };
 
 interface FormValues {
@@ -132,18 +135,26 @@ export default function Contacto() {
     };
 
     return (
-        <section id="contacto" className="urbanist bg-[#F9FAFC] px-4 py-16 text-slate-900 transition-colors dark:bg-[#121820] dark:text-[#D1D7E0] sm:py-20" aria-labelledby="contacto-titulo">
-            <div className="mx-auto grid w-full max-w-5xl items-center gap-10 rounded-3xl border border-slate-200 bg-[#F9FAFC] p-6 shadow-sm transition-colors dark:border-gray-800 dark:bg-[#151B23] sm:p-10 lg:grid-cols-2 lg:gap-16 lg:p-16">
+        <section id="contacto" className="urbanist relative isolate overflow-hidden bg-white px-4 py-20 text-slate-900 transition-colors dark:bg-[#151B23] dark:text-[#D1D7E0] md:py-24" aria-labelledby="contacto-titulo">
+            {/* Fondo decorativo */}
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+                <div className="hero-grid absolute inset-0 opacity-70" />
+                <div className="hero-blob hero-blob-2" />
+            </div>
+            <Reveal className="mx-auto w-full max-w-5xl">
+            <div className="grid w-full items-center gap-10 rounded-3xl border border-slate-200 bg-[#F9FAFC]/90 p-6 shadow-xl shadow-slate-900/5 backdrop-blur transition-colors dark:border-gray-800 dark:bg-[#121820]/90 sm:p-10 lg:grid-cols-2 lg:gap-16 lg:p-14">
                 {/* ── Columna izquierda: texto y datos de contacto ── */}
                 <div>
-                    <p className="text-xs font-medium uppercase tracking-widest text-slate-500 dark:text-slate-400">
-                        Estoy para ayudarte
+                    <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-brand dark:text-brand-dark">
+                        <span aria-hidden="true" className="h-px w-8 bg-current" />
+                        Contacto
                     </p>
-                    <h2 id="contacto-titulo" className="text-4xl font-normal leading-tight tracking-tight text-slate-900 dark:text-white sm:text-5xl" >
-                        <strong className="font-bold">Hablemos</strong> de tu próximo proyecto
+                    <h2 id="contacto-titulo" className="mt-3 text-4xl font-normal leading-tight tracking-tight text-slate-900 dark:text-white sm:text-5xl" >
+                        <strong className="font-bold">Hablemos</strong> de tu próximo <span className="text-gradient font-bold">proyecto</span>
                     </h2>
-                    <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-600 dark:text-[#D1D7E0]">
-                        ¿Tenés una propuesta, una idea o querés colaborar? Escribime y te respondo en un par de días.
+                    <p className="open-sans mt-4 max-w-md text-sm leading-relaxed text-slate-600 dark:text-[#D1D7E0]/85 md:text-base">
+                        ¿Tenés una propuesta laboral, un proyecto para tu negocio o una idea para colaborar?
+                        Escribime y te respondo a la brevedad.
                     </p>
 
                     <ul className="mt-8 space-y-5">
@@ -197,13 +208,27 @@ export default function Contacto() {
                             </div>
                         </li>
                     </ul>
+
+                    <div className="mt-8 flex flex-wrap gap-2 border-t border-slate-200 pt-6 text-sm dark:border-gray-800">
+                        <span className="open-sans inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-slate-600 shadow-sm dark:bg-[#1e242c] dark:text-[#D1D7E0]">
+                            <MapPinIcon className="h-4 w-4 text-brand dark:text-brand-dark" />
+                            {PROFILE.location}
+                        </span>
+                        <span className="open-sans inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-slate-600 shadow-sm dark:bg-[#1e242c] dark:text-[#D1D7E0]">
+                            <ClockIcon className="h-4 w-4 text-brand dark:text-brand-dark" />
+                            Respondo en 24-48 h
+                        </span>
+                    </div>
                 </div>
 
                 {/* ── Columna derecha: tarjeta del formulario ── */}
-                <div className="w-full rounded-3xl bg-white p-5 shadow-xl shadow-slate-900/10 transition-colors dark:bg-[#1e242c] dark:shadow-black/20 sm:p-7 lg:max-w-md lg:justify-self-end">
+                <div className="spotlight w-full rounded-3xl bg-white p-5 shadow-xl shadow-slate-900/10 transition-colors dark:bg-[#1e242c] dark:shadow-black/20 sm:p-7 lg:max-w-md lg:justify-self-end">
                     {status === "success" ? (
                         <div role="status" tabIndex={-1} ref={(el) => el?.focus()} className="py-10 text-center focus:outline-none">
-                            <p className="text-lg font-semibold text-slate-900 dark:text-white">¡Gracias por escribirme!</p>
+                            <span className="success-pop mx-auto mb-4 grid size-16 place-items-center rounded-full bg-emerald-100 text-emerald-600 dark:bg-emerald-400/15 dark:text-emerald-300">
+                                <CheckIcon className="h-8 w-8" />
+                            </span>
+                            <p className="text-xl font-bold text-slate-900 dark:text-white">¡Gracias por escribirme!</p>
                             <p className="mt-1 text-sm text-slate-600 dark:text-[#D1D7E0]">Recibí tu mensaje y te voy a responder pronto.</p>
                             <button type="button" onClick={() => setStatus("idle")} className={`${linkClass} mt-5 text-sm`}>
                                 Enviar otro mensaje
@@ -315,6 +340,7 @@ export default function Contacto() {
                     )}
                 </div>
             </div>
+            </Reveal>
         </section>
     );
 }

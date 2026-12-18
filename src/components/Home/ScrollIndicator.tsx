@@ -30,7 +30,7 @@ function ScrollIndicator() {
       aria-label="Ir a la sección de proyectos"
       onClick={() => scrollToSection("proyectos")}
       inert={!visible}
-      className={`fixed bottom-5 lg:bottom-15 left-1/2 -translate-x-1/2 grid h-11 w-11 place-items-center rounded-full cursor-pointer transition-opacity duration-500 ${
+      className={`absolute bottom-6 left-1/2 -translate-x-1/2 grid h-11 w-11 place-items-center rounded-full cursor-pointer transition-opacity duration-500 ${
         visible ? "opacity-100" : "opacity-0 pointer-events-none"
       }`}
     >
