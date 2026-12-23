@@ -628,3 +628,47 @@ html:has(dialog[open]) {
     opacity: 1;
   }
 }
+
+/* ====== Diagrama de proceso (antes / después) ====== */
+/* Solo opacidad y escala: la escala no mueve el centro de cada paso,
+   así las conexiones medidas durante la animación quedan en su lugar. */
+.flow-node {
+  animation: flow-node-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes flow-node-in {
+  from {
+    opacity: 0;
+    scale: 0.85;
+  }
+}
+.flow-edge {
+  stroke-dasharray: 1;
+  animation: flow-edge-draw 0.6s ease-out both;
+}
+@keyframes flow-edge-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.flow-alert {
+  animation: flow-alert 2.4s ease-in-out infinite;
+}
+@keyframes flow-alert {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(245, 158, 11, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-node,
+  .flow-edge,
+  .flow-alert {
+    animation: none;
+  }
+}

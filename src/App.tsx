@@ -10,6 +10,7 @@ import type { ThemeOrigin } from "./components/header/HeaderShared.tsx";
 import Hero from "./components/home/Hero.tsx";
 import Projects from "./components/home/projects/Projects.tsx";
 import Services from "./components/home/Services.tsx";
+import ProcessCase from "./components/home/ProcessCase.tsx";
 import Experience from "./components/home/Experience.tsx";
 import AboutMe from "./components/home/AboutMe.tsx";
 import TechCarousel from "./components/home/TechCarousel.tsx";
@@ -95,6 +96,7 @@ function App() {
                 <Hero />
                 <Projects />
                 <Services />
+                <ProcessCase />
                 <Experience />
                 <AboutMe />
                 <TechCarousel dark={dark} />
