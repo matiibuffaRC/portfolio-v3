@@ -2,7 +2,7 @@
 export const PROFILE = {
     name: "Matías Buffa",
     firstName: "Matías",
-    role: "Analista de Sistemas y Procesos · Desarrollador Full Stack",
+    role: "Analista Funcional · Desarrollador Full Stack",
     email: "matbuffa05@gmail.com",
     linkedin: "https://www.linkedin.com/in/mat%C3%ADas-buffa-b4b901358/",
     github: "https://github.com/matiibuffaRC",

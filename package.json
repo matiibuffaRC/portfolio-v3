@@ -2,7 +2,7 @@
   "name": "portfolio-v3",
   "private": true,
   "version": "1.0.0",
-  "description": "Portfolio personal de Matías Buffa, desarrollador Full Stack.",
+  "description": "Portfolio personal de Matías Buffa, Analista Funcional y desarrollador Full Stack.",
   "type": "module",
   "scripts": {
     "dev": "vite",

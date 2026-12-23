@@ -36,7 +36,7 @@ function Code({ large = false }: { large?: boolean }) {
                 <Line n={1}><span className={c}>{"// Hola 👋 gracias por pasar"}</span></Line>
                 <Line n={2}><span className={k}>const</span> dev = {"{"}</Line>
                 <Line n={3}>{"  "}<span className={p}>nombre</span>: <span className={s}>"{PROFILE.name}"</span>,</Line>
-                <Line n={4}>{"  "}<span className={p}>rol</span>: <span className={s}>"Analista + Full Stack"</span>,</Line>
+                <Line n={4}>{"  "}<span className={p}>rol</span>: <span className={s}>"Analista Funcional + Full Stack"</span>,</Line>
                 <Line n={5}>{"  "}<span className={p}>base</span>: <span className={s}>"San Francisco, Cba"</span>,</Line>
                 <Line n={6}>{"  "}<span className={p}>stack</span>: [<span className={s}>"Next.js"</span>, <span className={s}>"TypeScript"</span>,</Line>
                 <Line n={7}>{"          "}<span className={s}>"Node.js"</span>, <span className={s}>"PostgreSQL"</span>],</Line>

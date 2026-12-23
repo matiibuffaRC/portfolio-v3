@@ -43,8 +43,8 @@ function Header({ open, setOpen, dark, toggleTheme }: HeaderProps) {
                             </span>
                             <span className="urbanist block whitespace-nowrap text-[13px] font-semibold text-gray-700 dark:text-[#D1D7E0]/80">
                                 {/* En escritorio el menú ocupa el centro: versión corta para que no se pise con la navegación */}
-                                <span className="lg:hidden">Analista · Desarrollador Full Stack</span>
-                                <span className="hidden lg:inline">Analista · Full Stack</span>
+                                <span className="lg:hidden">Analista Funcional · Desarrollador Full Stack</span>
+                                <span className="hidden lg:inline">Analista Funcional</span>
                             </span>
                         </span>
                     </button>

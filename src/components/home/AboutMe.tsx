@@ -10,7 +10,7 @@ const FACTS = [
     { icon: MapPinIcon, label: "Ubicación", value: "San Francisco, Córdoba" },
     { icon: GraduationIcon, label: "Formación", value: "Ing. en Sistemas · UTN" },
     { icon: BriefcaseIcon, label: "Experiencia", value: `Freelance hace ${yearsSince(PROFILE.freelanceSince)}+ años` },
-    { icon: RocketIcon, label: "Actualmente", value: "Analista en Bardó" },
+    { icon: RocketIcon, label: "Actualmente", value: "Analista Funcional en Bardó" },
 ];
 
 const VALUES = [
@@ -80,13 +80,13 @@ function AboutMe() {
 
                                 <div className="open-sans mt-5 space-y-3 text-sm leading-relaxed text-muted dark:text-gray-300 md:text-base">
                                     <p>
-                                        Soy Analista de Sistemas y Procesos, desarrollador Full Stack y estudiante avanzado de{" "}
+                                        Soy Analista Funcional, desarrollador Full Stack y estudiante avanzado de{" "}
                                         <strong className="font-semibold text-brand dark:text-brand-dark">Ingeniería en Sistemas de Información</strong>{" "}
                                         en la UTN. Desde 2024 construyo sistemas web para negocios reales: reservas de turnos,
                                         tiendas online, paneles de gestión y sitios institucionales.
                                     </p>
                                     <p>
-                                        Actualmente trabajo como Analista de Sistemas y Procesos en Bardó Colchones y Sommiers, donde
+                                        Actualmente trabajo como Analista Funcional en Bardó Colchones y Sommiers, donde
                                         optimizo procesos productivos con BPMN y SAP ERP y desarrollo herramientas internas. Me gusta
                                         participar de todo el proceso: del diagnóstico del problema a la implementación de la solución.
                                     </p>

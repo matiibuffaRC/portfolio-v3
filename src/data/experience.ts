@@ -15,7 +15,7 @@ export type ExperienceItem = {
 // Ordenada de la más reciente / actual a la más antigua
 const experiences: ExperienceItem[] = [
     {
-        title: "Analista de Sistemas y Procesos",
+        title: "Analista Funcional",
         company: "Bardó Colchones y Sommiers",
         date: "Noviembre 2026 - Actualidad",
         current: true,
